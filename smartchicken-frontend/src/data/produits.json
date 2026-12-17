@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "nom": "Poulet de chair vivant",
+    "categorie": "Poulets",
+    "description": "Poulet de chair de 45 jours, environ 2 kg, élevé au sol.",
+    "prix": 4000,
+    "unite": "pièce",
+    "stock": 120,
+    "image": "/images/produits/poulet-vivant.jpg",
+    "nouveau": false
+  },
+  {
+    "id": 2,
+    "nom": "Poulet abattu et vidé",
+    "categorie": "Poulets",
+    "description": "Poulet plumé, vidé et emballé le jour de la livraison.",
+    "prix": 4500,
+    "unite": "pièce",
+    "stock": 45,
+    "image": "/images/produits/poulet-abattu.jpg",
+    "nouveau": true
+  },
+  {
+    "id": 3,
+    "nom": "Poule pondeuse réformée",
+    "categorie": "Poulets",
+    "description": "Poule de fin de ponte, idéale pour les sauces et le bouillon.",
+    "prix": 3000,
+    "unite": "pièce",
+    "stock": 30,
+    "image": "/images/produits/poule-reformee.jpg",
+    "nouveau": false
+  },
+  {
+    "id": 4,
+    "nom": "Poulet bicyclette",
+    "categorie": "Poulets",
+    "description": "Poulet local élevé en liberté, chair ferme et goûteuse.",
+    "prix": 6000,
+    "unite": "pièce",
+    "stock": 0,
+    "image": "/images/produits/poulet-bicyclette.jpg",
+    "nouveau": false
+  },
+  {
+    "id": 5,
+    "nom": "Plateau de 30 œufs",
+    "categorie": "Œufs",
+    "description": "Œufs frais de calibre moyen, ramassés chaque matin.",
+    "prix": 2800,
+    "unite": "plateau",
+    "stock": 200,
+    "image": "/images/produits/plateau-oeufs.jpg",
+    "nouveau": false
+  },
+  {
+    "id": 6,
+    "nom": "Poussins d'un jour",
+    "categorie": "Poussins",
+    "description": "Poussins de chair vaccinés, vendus par lot de 50 minimum.",
+    "prix": 650,
+    "unite": "poussin",
+    "stock": 1000,
+    "image": "/images/produits/poussins.jpg",
+    "nouveau": true
+  },
+  {
+    "id": 7,
+    "nom": "Provende démarrage",
+    "categorie": "Aliments",
+    "description": "Aliment complet pour poussins de 0 à 21 jours, sac de 50 kg.",
+    "prix": 18500,
+    "unite": "sac",
+    "stock": 25,
+    "image": "/images/produits/provende.jpg",
+    "nouveau": false
+  },
+  {
+    "id": 8,
+    "nom": "Fiente séchée",
+    "categorie": "Engrais",
+    "description": "Engrais organique pour le maraîchage, sac de 50 kg.",
+    "prix": 2000,
+    "unite": "sac",
+    "stock": 60,
+    "image": "/images/produits/fiente.jpg",
+    "nouveau": false
+  }
+]

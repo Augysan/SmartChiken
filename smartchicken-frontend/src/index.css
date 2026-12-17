@@ -1,0 +1,48 @@
+
+:root {
+  --sc-orange: #e8772e;
+  --sc-vert: #2f6b3a;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+}
+
+a {
+  text-decoration: none;
+}
+.sc-marque{
+  background: linear-gradient(90deg, var(--sc-orange), #f2a34a);
+}
+.sc-logo{
+  width: 64px;
+  height: 64px;
+}
+
+.sc-navbar{
+  background-color: var(--sc-vert);
+}
+
+.sc-navbar   .nav-link:hover,
+.sc-navbar   .nav-link.active{
+  color: #ffd27a;
+}
+
+.sc-produit-image{
+  height: 180px;
+  object-fit: cover;
+}
+
+.sc-prix{
+  color: var(--sc-orange);
+}
+
+.sc-footer  a{
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+}
+
+.sc-footer  a:hover{
+  color: #fff;
+}
