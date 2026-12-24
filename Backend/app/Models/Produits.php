@@ -31,11 +31,16 @@ class Produits extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(Users::class, 'id_user', 'id_user');
+        return $this->belongsTo(User::class, 'id_user');
     }
 
     public function bloc(): BelongsTo
     {
-        return $this->belongsTo(Blocs::class, 'id_bloc', 'id_bloc');
+        return $this->belongsTo(Blocs::class, 'id_bloc');
+    }
+
+    public function lignes()
+    {
+        return $this->hasMany(LigneCommande::class, 'id_produit');
     }
 }

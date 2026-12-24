@@ -22,6 +22,6 @@ class Roles extends Model
 
     public function users(): BelongsToMany
     {
-        return $this->belongsToMany(Users::class, 'role_user', 'id_role', 'id_user');
+        return $this->belongsToMany(User::class, 'role_user', 'id_role', 'id_user');
     }
 }

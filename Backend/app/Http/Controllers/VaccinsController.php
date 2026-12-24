@@ -2,46 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Http\Resources\VaccinResource;
 use App\Models\Vaccins;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Http\JsonResponse;
+
 
 class VaccinsController extends Controller
 {
-    public function index(): JsonResponse
+    public function index()
     {
-        return response()->json(Vaccins::all());
+        return VaccinResource::collection(Vaccins::orderBy('label_vaccin')->get());
     }
 
-    public function store(Request $request): JsonResponse
+    public function show(Vaccins $vaccin)
     {
-        $vaccin = Vaccins::create($request->validate([
-            'label_vaccin' => ['required', 'string', 'max:255'],
-            'prix_vaccin' => ['required', 'integer', 'min:0'],
-        ]));
-
-        return response()->json($vaccin, 201);
+        return new VaccinResource($vaccin);
     }
 
-    public function show(Vaccins $vaccin): JsonResponse
+    public function store(Request $request)
     {
-        return response()->json($vaccin);
+        $data = $request->validate($this->regles());
+
+        return (new VaccinResource(Vaccins::create($data)))->response()->setStatusCode(201);
     }
 
-    public function update(Request $request, Vaccins $vaccin): JsonResponse
+    public function update(Request $request, Vaccins $vaccin)
     {
-        $vaccin->update($request->validate([
-            'label_vaccin' => ['sometimes', 'required', 'string', 'max:255'],
-            'prix_vaccin' => ['sometimes', 'required', 'integer', 'min:0'],
-        ]));
+        $vaccin->update($request->validate($this->regles($vaccin)));
 
-        return response()->json($vaccin->refresh());
+        return new VaccinResource($vaccin);
     }
 
-    public function destroy(Vaccins $vaccin): JsonResponse
+    public function destroy(Vaccins $vaccin)
     {
-        $vaccin->delete();
+        $vaccin->delete(); // les vaccinations des blocs (bloc_vaccin) sont supprimées en cascade
 
-        return response()->json(null, 204);
+        return response()->noContent();
+    }
+
+    private function regles(?Vaccins $vaccin = null): array
+    {
+        return [
+            'label_vaccin' => ['required', 'string', 'max:50',
+                Rule::unique('vaccins', 'label_vaccin')->ignore($vaccin?->id_vaccin, 'id_vaccin')],
+            'prix_vaccin'  => ['required', 'integer', 'min:0'],
+        ];
     }
 }

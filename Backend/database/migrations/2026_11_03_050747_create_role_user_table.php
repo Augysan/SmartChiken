@@ -25,6 +25,7 @@ return new class extends Migration
                 ->cascadeOnUpdate();
 
             $table->primary(['id_role', 'id_user']);
+            $table->timestamps();
         });
     }
 

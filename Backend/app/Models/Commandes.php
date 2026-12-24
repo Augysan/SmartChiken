@@ -21,13 +21,18 @@ class Commandes extends Model
     protected function casts(): array
     {
         return [
-            'date_commande' => 'datetime',
+            'date_commande' => 'date',
             'total_commande' => 'integer',
         ];
     }
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(Users::class, 'id_user', 'id_user');
+        return $this->belongsTo(User::class, 'id_user', 'id_user');
+    }
+
+    public function lignes()
+    {
+        return $this->hasMany(LigneCommande::class, 'id_commande', 'id_commande');
     }
 }

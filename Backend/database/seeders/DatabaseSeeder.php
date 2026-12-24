@@ -16,24 +16,16 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email_user' => 'test@example.com'],
             [
-                'name' => 'Test User',
-                'password' => 'password',
+                'nom_user' => 'Test User',
+                'password_user' => 'password',
             ],
         );
 
         $this->call([
             RolesSeeder::class,
-            PermissionsSeeder::class,
-            BlocsSeeder::class,
-            VaccinsSeeder::class,
-            UsersSeeder::class,
-            RoleUserSeeder::class,
-            PermissionRoleSeeder::class,
-            BlocVaccinSeeder::class,
-            CommandesSeeder::class,
-            ProduitsSeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }

@@ -18,7 +18,7 @@ class Blocs extends Model
 
     public function produits(): HasMany
     {
-        return $this->hasMany(Produits::class, 'id_bloc', 'id_bloc');
+        return $this->hasMany(Produits::class, 'id_bloc');
     }
 
     public function vaccins(): BelongsToMany
