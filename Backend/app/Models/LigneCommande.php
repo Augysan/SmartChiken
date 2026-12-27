@@ -35,7 +35,7 @@ class LigneCommande extends Model
         );
     }
 
-    public function produits()
+    public function produit()
     {
         return $this->belongsTo(
             Produits::class,

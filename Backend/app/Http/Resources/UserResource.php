@@ -20,10 +20,10 @@ class UserResource extends JsonResource
             'prenom_user' => $this->prenom_user,
             'email_user'  => $this->email_user,
             'phone_user'  => $this->phone_user,
-            'sexe_user'   => $this->sexe_user,
+            'sexe'   => $this->sexe,
             'login_user'  => $this->login_user,
             'statut_user' => $this->statut_user,
-            'roles'       => $this->whenLoaded('roles', fn () => $this->roles->pluck('label_role')),
+            'roles'       => $this->whenLoaded('roles', fn () => $this->roles->pluck('label')),
             'created_at'  => $this->created_at?->toIso8601String(),
         ];
     }

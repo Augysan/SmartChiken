@@ -44,7 +44,7 @@ class ProduitsController extends Controller
 
     public function show(Produits $produit)
     {
-        return new ProduitResource($produit->load('blocs'));
+        return new ProduitResource($produit->load('bloc'));
     }
 
     public function store(Request $request)
@@ -54,14 +54,14 @@ class ProduitsController extends Controller
 
         $produit = Produits::create($data);
 
-        return (new ProduitResource($produit->load('blocs')))->response()->setStatusCode(201);
+        return (new ProduitResource($produit->load('bloc')))->response()->setStatusCode(201);
     }
 
     public function update(Request $request, Produits $produit)
     {
         $produit->update($request->validate($this->regles()));
 
-        return new ProduitResource($produit->load('blocs'));
+        return new ProduitResource($produit->load('bloc'));
     }
 
     public function destroy(Produits $produit)

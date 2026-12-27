@@ -38,7 +38,7 @@ class CommandesController extends Controller
     {
         $this->verifierAcces($request, $commande);
 
-        return new CommandeResource($commande->load('user', 'lignes.produits'));
+        return new CommandeResource($commande->load('user', 'lignes.produit'));
     }
 
     /** POST /api/commandes  { "lignes": [ { "id_produit": 1, "quantite": 3 } ] } */
@@ -91,7 +91,7 @@ class CommandesController extends Controller
             return $commande;
         });
 
-        return (new CommandeResource($commande->load('user', 'lignes.produits')))
+        return (new CommandeResource($commande->load('user', 'lignes.produit')))
             ->response()->setStatusCode(201);
     }
 

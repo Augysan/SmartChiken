@@ -32,5 +32,7 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="JWT_SECRET" value="cle-de-test-uniquement-pour-phpunit-0123456789abcdef"/>
+        <env name="APP_KEY" value="base64:0gABTjzdp+Ib7Qa8Wi7i/MKtWjPIjqiRv6MMOPefbvc="/>
     </php>
 </phpunit>

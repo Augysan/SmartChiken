@@ -10,9 +10,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
 
-class User extends  Authenticatable
+class User extends  Authenticatable implements JWTSubject
 {
     use 
     HasApiTokens, 
@@ -77,4 +78,13 @@ class User extends  Authenticatable
     {
         return $this->roles()->whereIn('label', $roles)->exists();
     }
+    public function getJWTIdentifier()
+{
+    return $this->getKey();
+}
+
+public function getJWTCustomClaims(): array
+{
+    return ['roles'=> $this->nomsDesRoles()];
+}
 }

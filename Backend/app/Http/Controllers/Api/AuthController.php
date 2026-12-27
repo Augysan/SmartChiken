@@ -27,7 +27,7 @@ class AuthController extends Controller
             'prenom_user' => ['nullable', 'string', 'max:128'],
             'email_user' => ['required', 'email', 'max:50', 'unique:user,email_user'],
             'phone_user' => ['required', 'string', 'max:12', 'unique:user,phone_user'],
-            'sexe_user' => ['required', Rule::in(['M', 'F'])],
+            'sexe' => ['required', Rule::in(['M', 'F'])],
             'login_user' => ['required', 'string', 'max:50', 'unique:user,login_user'],
             'password_user' => [
                 'required',

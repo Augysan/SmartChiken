@@ -19,7 +19,7 @@ class ProduitResource extends JsonResource
             'label_produit'       => $this->label_produit,
             'description_produit' => $this->description_produit,
             'prix_produit'        => $this->prix_produit,
-            'quantity_produit'    => $this->quantity_produit,
+            'quantite_produit'    => $this->quantite_produit,
             'type_produit'        => $this->type_produit,
             'id_bloc'             => $this->id_bloc,
             'bloc'                => $this->whenLoaded('bloc', fn () => $this->bloc->label_bloc),
