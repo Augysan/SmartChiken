@@ -1,0 +1,3342 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Guide pédagogique Laravel Backend Engineering basé sur le projet SmartChicken." />
+
+    <title>SmartChicken | Laravel Backend Engineering Guide</title>
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/app.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="#accueil" class="logo">SMARTCHICKEN</a>
+        <span class="header-subtitle">Laravel Backend Engineering Guide</span>
+      </div>
+    </header>
+
+    <div class="page-layout">
+      <aside class="sidebar">
+        <nav aria-label="Navigation principale">
+          <h2>Sommaire</h2>
+
+          <a href="#accueil">Présentation</a>
+          <a href="#partie-1">I. Présentation générale</a>
+          <a href="#partie-2">II. Développement et sécurité API</a>
+          <a href="#partie-3">III. Factories et Seeders</a>
+          <a href="#partie-4">IV. Évaluation des performances</a>
+          <a href="#partie-5">V. Bilan technique</a>
+          <a href="#partie-6">VI. Évaluation et exercices</a>
+        </nav>
+      </aside>
+
+      <main id="contenu-principal">
+        <section id="accueil">
+          <span class="eyebrow">DOCUMENTATION TECHNIQUE • ÉDITION 2026</span>
+
+          <h1>SMARTCHICKEN</h1>
+
+          <p class="hero-subtitle">Laravel Backend Engineering Guide</p>
+
+          <p class="hero-description">
+            De la conception d'une API REST à sa sécurisation, ses tests et son
+            évaluation des performances.
+          </p>
+
+          <div class="hero-tags">
+            <span>Laravel</span>
+            <span>API REST</span>
+            <span>PHP</span>
+            <span>Testing</span>
+            <span>Performance</span>
+          </div>
+        </section>
+
+        <section id="introduction">
+          <div class="section-kicker">AVANT DE COMMENCER</div>
+
+          <h2>Bienvenue dans SmartChicken</h2>
+
+          <p>
+            SmartChicken est un projet d'application de gestion d'une
+            exploitation avicole. Il sert ici de support pratique pour
+            découvrir, construire et évaluer une API backend avec Laravel.
+          </p>
+
+          <p>
+            Cette documentation retrace le travail réalisé sur le backend :
+            architecture, gestion des utilisateurs, authentification,
+            autorisations, manipulation des données, tests automatisés et
+            mesures de performance.
+          </p>
+
+          <div class="callout">
+            <strong>Notre approche</strong>
+            <p>
+              Apprendre en construisant : chaque notion théorique est reliée à
+              une fonctionnalité, un fichier ou une expérience concrète du
+              projet.
+            </p>
+          </div>
+        </section>
+
+        <section id="objectifs">
+          <div class="section-kicker">OBJECTIFS PÉDAGOGIQUES</div>
+
+          <h2>Ce que vous allez apprendre</h2>
+
+          <div class="learning-grid">
+            <article class="learning-card">
+              <span class="card-number">01</span>
+              <h3>Concevoir une API REST</h3>
+              <p>
+                Comprendre les routes, contrôleurs, modèles, ressources et
+                échanges HTTP.
+              </p>
+            </article>
+
+            <article class="learning-card">
+              <span class="card-number">02</span>
+              <h3>Sécuriser une application</h3>
+              <p>
+                Étudier l'authentification, les tokens, les rôles et les
+                autorisations.
+              </p>
+            </article>
+
+            <article class="learning-card">
+              <span class="card-number">03</span>
+              <h3>Tester son backend</h3>
+              <p>
+                Construire des tests automatisés et vérifier le comportement des
+                fonctionnalités.
+              </p>
+            </article>
+
+            <article class="learning-card">
+              <span class="card-number">04</span>
+              <h3>Gérer des volumes de données</h3>
+              <p>
+                Utiliser les factories, seeders, transactions et insertions par
+                lots.
+              </p>
+            </article>
+
+            <article class="learning-card">
+              <span class="card-number">05</span>
+              <h3>Mesurer les performances</h3>
+              <p>
+                Analyser les requêtes SQL, les temps de réponse et les scénarios
+                de charge.
+              </p>
+            </article>
+
+            <article class="learning-card">
+              <span class="card-number">06</span>
+              <h3>Raisonner comme un développeur</h3>
+              <p>
+                Comprendre les choix techniques, leurs avantages, leurs limites
+                et leurs compromis.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="parcours">
+          <div class="section-kicker">ORGANISATION DU GUIDE</div>
+
+          <h2>Deux parcours complémentaires</h2>
+
+          <div class="path-card">
+            <div class="path-icon">01</div>
+            <div>
+              <h3>Parcours travaux pratiques</h3>
+              <p>
+                Suivre les 38 étapes de la fiche pédagogique, comprendre les
+                consignes, retrouver les fichiers concernés et vérifier les
+                résultats.
+              </p>
+              <span class="status done">Fil conducteur principal</span>
+            </div>
+          </div>
+
+          <div class="path-card">
+            <div class="path-icon">02</div>
+            <div>
+              <h3>Parcours approfondissement</h3>
+              <p>
+                Aller au-delà des consignes : comprendre les mécanismes Laravel,
+                les bonnes pratiques, les limites et les possibilités
+                d'amélioration.
+              </p>
+              <span class="status pending">Compléments pédagogiques</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="environnement">
+          <div class="section-kicker">ENVIRONNEMENT TECHNIQUE</div>
+
+          <h2>Technologies et outils</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Technologie</th>
+                <th>Utilisation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PHP 8.5</td>
+                <td>Langage backend</td>
+              </tr>
+              <tr>
+                <td>Laravel 13</td>
+                <td>Framework backend du projet local</td>
+              </tr>
+              <tr>
+                <td>MariaDB 10.11</td>
+                <td>Base de données principale</td>
+              </tr>
+              <tr>
+                <td>Laravel Sanctum</td>
+                <td>Authentification par tokens</td>
+              </tr>
+              <tr>
+                <td>JWT</td>
+                <td>Authentification par JSON Web Tokens</td>
+              </tr>
+              <tr>
+                <td>PHPUnit / Tests Laravel</td>
+                <td>Tests automatisés</td>
+              </tr>
+              <tr>
+                <td>Bruno</td>
+                <td>Tests manuels des routes API</td>
+              </tr>
+              <tr>
+                <td>Loadtest</td>
+                <td>Tests de charge HTTP</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout warning">
+            <strong>Attention aux versions</strong>
+            <p>
+              Le projet a été développé et testé avec Laravel 13 dans
+              l'environnement local. Certaines consignes pédagogiques peuvent
+              mentionner une autre version. Les différences de versions doivent
+              être signalées plutôt que masquées.
+            </p>
+          </div>
+        </section>
+
+        <section id="etat-projet">
+          <div class="section-kicker">ÉTAT DU PROJET</div>
+
+          <h2>Ce qui a été réalisé</h2>
+
+          <p>
+            Cette documentation distingue les fonctionnalités effectivement
+            développées, les travaux complémentaires et les améliorations qui
+            restent à envisager.
+          </p>
+
+          <div class="status-list">
+            <div>
+              <span class="status done">Réalisé</span>
+              <p>Fonctionnalité développée et vérifiée.</p>
+            </div>
+
+            <div>
+              <span class="status pending">Approfondissement</span>
+              <p>Notion ou exercice proposé pour aller plus loin.</p>
+            </div>
+
+            <div>
+              <span class="status pending">À améliorer</span>
+              <p>Limite identifiée ou fonctionnalité non implémentée.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="partie-1" class="content-section">
+          <p class="section-kicker">PARTIE I · CONTEXTE ET ARCHITECTURE</p>
+          <h2>1. Présentation générale</h2>
+
+          <p>
+            Cette première partie présente le contexte de SmartChicken, son
+            organisation technique et les outils utilisés pour développer et
+            évaluer son API backend.
+          </p>
+
+          <h3>1.1. Contexte du projet</h3>
+
+          <p>
+            SmartChicken est une application de gestion destinée à une activité
+            avicole. Elle vise à faciliter la gestion des utilisateurs, des
+            produits, des commandes, des blocs d'élevage et des vaccins.
+          </p>
+
+          <p>
+            Le projet repose sur une architecture dans laquelle un backend
+            centralise les traitements métier et expose des fonctionnalités
+            accessibles à travers une API REST. Cette séparation permet
+            notamment de faire évoluer indépendamment le serveur et les
+            interfaces clientes.
+          </p>
+
+          <h3>1.2. Objectifs techniques du backend</h3>
+
+          <ul>
+            <li>Structurer les données et les relations entre les entités.</li>
+            <li>Exposer les fonctionnalités à travers des routes API.</li>
+            <li>Gérer l'authentification et les autorisations.</li>
+            <li>Valider les données reçues par le serveur.</li>
+            <li>Garantir la cohérence des opérations sensibles.</li>
+            <li>Tester le comportement et les performances de l'API.</li>
+          </ul>
+
+          <h3>1.3. Architecture générale</h3>
+
+          <p>
+            Le projet distingue le backend et le frontend. Le backend Laravel
+            assure l'accès aux données, les règles métier, la sécurité et
+            l'exposition des endpoints. Le frontend React constitue l'interface
+            destinée aux utilisateurs.
+          </p>
+
+          <div class="callout">
+            <strong>Principe architectural :</strong>
+            le frontend ne doit pas accéder directement à la base de données. Il
+            communique avec le backend à travers des requêtes HTTP et reçoit des
+            réponses structurées, généralement au format JSON.
+          </div>
+
+          <h4>Organisation simplifiée du projet</h4>
+
+          <pre><code>SmartChicken/
+├── backend/
+│   ├── app/
+│   │   ├── Http/
+│   │   │   ├── Controllers/
+│   │   │   └── Resources/
+│   │   └── Models/
+│   ├── database/
+│   │   ├── factories/
+│   │   ├── migrations/
+│   │   └── seeders/
+│   ├── routes/
+│   └── tests/
+│
+└── smartchicken-frontend/</code></pre>
+
+          <p class="caption">
+            Organisation conceptuelle simplifiée. Certains fichiers et dossiers
+            supplémentaires existent dans le projet réel.
+          </p>
+
+          <h3>1.4. Modèle de données</h3>
+
+          <p>
+            Le backend s'appuie sur une base de données relationnelle MariaDB.
+            Les principales entités manipulées sont les suivantes :
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Entité</th>
+                <th>Responsabilité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>User</td>
+                <td>Gestion des comptes utilisateurs.</td>
+              </tr>
+              <tr>
+                <td>Roles</td>
+                <td>Définition des rôles attribués aux utilisateurs.</td>
+              </tr>
+              <tr>
+                <td>Permissions</td>
+                <td>Définition des autorisations disponibles.</td>
+              </tr>
+              <tr>
+                <td>Produits</td>
+                <td>Gestion des produits et de leurs quantités en stock.</td>
+              </tr>
+              <tr>
+                <td>Commandes</td>
+                <td>Enregistrement et suivi des commandes.</td>
+              </tr>
+              <tr>
+                <td>LigneCommande</td>
+                <td>
+                  Détail des produits et quantités associés à une commande.
+                </td>
+              </tr>
+              <tr>
+                <td>Blocs</td>
+                <td>Gestion des blocs de l'exploitation.</td>
+              </tr>
+              <tr>
+                <td>Vaccins</td>
+                <td>Gestion des vaccins et de leur association aux blocs.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Les relations entre ces entités permettent de représenter les
+            interactions métier. Par exemple, une commande est associée à un
+            utilisateur et possède plusieurs lignes de commande.
+          </p>
+
+          <h3>1.5. Environnement technique</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Technologie</th>
+                <th>Utilisation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PHP 8.5</td>
+                <td>Langage utilisé pour le backend.</td>
+              </tr>
+              <tr>
+                <td>Laravel 13</td>
+                <td>Framework backend et architecture de l'API.</td>
+              </tr>
+              <tr>
+                <td>MariaDB 10.11</td>
+                <td>Système de gestion de base de données.</td>
+              </tr>
+              <tr>
+                <td>Laravel Sanctum</td>
+                <td>Gestion de l'authentification par tokens.</td>
+              </tr>
+              <tr>
+                <td>JWT</td>
+                <td>Authentification basée sur des JSON Web Tokens.</td>
+              </tr>
+              <tr>
+                <td>PHPUnit</td>
+                <td>Exécution des tests automatisés.</td>
+              </tr>
+              <tr>
+                <td>Bruno</td>
+                <td>Tests manuels des endpoints HTTP.</td>
+              </tr>
+              <tr>
+                <td>Loadtest</td>
+                <td>Simulation de charge sur l'API.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="caption">
+            Versions relevées dans l'environnement de développement utilisé
+            pendant les travaux pratiques. Elles ne constituent pas une
+            obligation pour reproduire le projet.
+          </p>
+
+          <h3>1.6. Démarche de réalisation</h3>
+
+          <p>
+            Le travail a été organisé progressivement, en partant de la
+            structuration de l'API jusqu'à son évaluation sous charge. Chaque
+            fonctionnalité a été développée ou adaptée, puis vérifiée à l'aide
+            de tests manuels ou automatisés selon le besoin.
+          </p>
+
+          <ol>
+            <li>Préparer la base de données et les modèles.</li>
+            <li>Construire les contrôleurs et les routes API.</li>
+            <li>Mettre en place l'authentification et la sécurité.</li>
+            <li>
+              Créer des données de démonstration avec les factories et seeders.
+            </li>
+            <li>Écrire des tests automatisés.</li>
+            <li>
+              Mesurer les performances et observer le comportement sous charge.
+            </li>
+          </ol>
+
+          <h3>1.7. Adaptations et limites de l'environnement</h3>
+
+          <p>
+            Certaines consignes ont nécessité des adaptations liées à
+            l'environnement local, notamment l'exécution des tests de charge
+            sous Windows. Les résultats obtenus dépendent donc de la machine, du
+            serveur utilisé et de la configuration de la base de données.
+          </p>
+
+          <div class="callout">
+            <strong>À retenir :</strong>
+            une mesure de performance n'est pas une propriété absolue d'une
+            application. Elle doit toujours être interprétée en tenant compte
+            des conditions dans lesquelles elle a été réalisée.
+          </div>
+
+          <h3>Autoévaluation</h3>
+
+          <p>
+            Avant de poursuivre, vérifiez que vous pouvez répondre à ces
+            questions :
+          </p>
+
+          <ol>
+            <li>
+              Quel est le rôle du backend dans l'architecture SmartChicken ?
+            </li>
+            <li>
+              Pourquoi le frontend ne doit-il pas accéder directement à la base
+              de données ?
+            </li>
+            <li>
+              Quelle est la différence entre un modèle Laravel et une table SQL
+              ?
+            </li>
+            <li>
+              Pourquoi faut-il préciser l'environnement dans lequel un benchmark
+              a été réalisé ?
+            </li>
+          </ol>
+        </section>
+
+        <section id="partie-2" class="content-section">
+          <p class="section-kicker">PARTIE II · DÉVELOPPEMENT ET SÉCURITÉ</p>
+          <h2>2. Développement et sécurisation de l'API</h2>
+
+          <p>
+            Cette partie présente la construction de l'API REST de SmartChicken,
+            depuis l'organisation des routes jusqu'à la protection des
+            opérations sensibles. Elle aborde également les mécanismes
+            d'authentification, les autorisations et les tests permettant de
+            vérifier leur fonctionnement.
+          </p>
+
+          <h3>2.1. Comprendre une API REST</h3>
+
+          <p>
+            Une API (Application Programming Interface) permet à plusieurs
+            applications de communiquer à travers une interface définie. Dans
+            SmartChicken, le backend expose des ressources accessibles par des
+            requêtes HTTP.
+          </p>
+
+          <p>
+            Une requête HTTP comporte généralement une méthode, une URL, des
+            paramètres éventuels, des en-têtes et parfois un corps contenant des
+            données. Le serveur traite cette requête et renvoie une réponse
+            accompagnée d'un code de statut HTTP.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Méthode HTTP</th>
+                <th>Utilisation habituelle</th>
+                <th>Exemple</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GET</td>
+                <td>Consulter une ressource.</td>
+                <td>Afficher les produits.</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td>Créer une ressource.</td>
+                <td>Enregistrer une commande.</td>
+              </tr>
+              <tr>
+                <td>PUT</td>
+                <td>Remplacer ou mettre à jour une ressource.</td>
+                <td>Modifier un utilisateur.</td>
+              </tr>
+              <tr>
+                <td>PATCH</td>
+                <td>Modifier partiellement une ressource.</td>
+                <td>Modifier certaines informations du profil.</td>
+              </tr>
+              <tr>
+                <td>DELETE</td>
+                <td>Supprimer une ressource.</td>
+                <td>Supprimer un élément.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Quelques codes de réponse HTTP</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Signification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>200</td>
+                <td>Requête traitée avec succès.</td>
+              </tr>
+              <tr>
+                <td>201</td>
+                <td>Ressource créée.</td>
+              </tr>
+              <tr>
+                <td>400</td>
+                <td>Requête incorrecte.</td>
+              </tr>
+              <tr>
+                <td>401</td>
+                <td>Authentification nécessaire ou invalide.</td>
+              </tr>
+              <tr>
+                <td>403</td>
+                <td>Accès interdit.</td>
+              </tr>
+              <tr>
+                <td>404</td>
+                <td>Ressource introuvable.</td>
+              </tr>
+              <tr>
+                <td>422</td>
+                <td>Données reçues non valides.</td>
+              </tr>
+              <tr>
+                <td>500</td>
+                <td>Erreur interne du serveur.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout">
+            <strong>À retenir :</strong>
+            le code HTTP indique le résultat global du traitement. Une API bien
+            conçue doit retourner des codes cohérents et des réponses
+            suffisamment explicites pour que le client puisse réagir
+            correctement.
+          </div>
+
+          <h3>2.2. Organisation d'une API Laravel</h3>
+
+          <p>
+            Laravel fournit plusieurs composants permettant de séparer les
+            responsabilités du backend. Cette séparation améliore la lisibilité,
+            la maintenance et les possibilités de test.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Composant</th>
+                <th>Responsabilité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Routes</td>
+                <td>
+                  Définissent les URL, méthodes HTTP et traitements associés.
+                </td>
+              </tr>
+              <tr>
+                <td>Contrôleurs</td>
+                <td>Reçoivent les requêtes et coordonnent les traitements.</td>
+              </tr>
+              <tr>
+                <td>Modèles</td>
+                <td>Représentent les données et leurs relations.</td>
+              </tr>
+              <tr>
+                <td>API Resources</td>
+                <td>
+                  Contrôlent la structure des données renvoyées au client.
+                </td>
+              </tr>
+              <tr>
+                <td>Middleware</td>
+                <td>Filtrent les requêtes avant leur arrivée au contrôleur.</td>
+              </tr>
+              <tr>
+                <td>Validation</td>
+                <td>Vérifie la conformité des données reçues.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Cycle simplifié d'une requête</h4>
+
+          <pre><code>Client (React, Bruno, etc.)
+          |
+          | Requête HTTP
+          v
+      Route Laravel
+          |
+          v
+       Middleware
+          |
+          v
+      Contrôleur
+          |
+          v
+      Modèle / Eloquent
+          |
+          v
+     Base de données
+          |
+          v
+     API Resource
+          |
+          v
+   Réponse JSON au client</code></pre>
+
+          <p>
+            Ce schéma représente un parcours simplifié. Certaines requêtes
+            peuvent emprunter des chemins différents selon leur nature et les
+            composants configurés.
+          </p>
+
+          <h3>2.3. Construction des routes et contrôleurs</h3>
+
+          <p>
+            Une route associe une méthode HTTP et une URL à une action. Le
+            contrôleur correspondant contient le traitement nécessaire pour
+            répondre à la requête.
+          </p>
+
+          <p>
+            Dans SmartChicken, les contrôleurs prennent notamment en charge les
+            utilisateurs, les produits, les commandes, les blocs et les vaccins.
+            Les routes ont été testées manuellement avec Bruno afin de vérifier
+            leur comportement avant les tests automatisés.
+          </p>
+
+          <div class="status done">Réalisé dans le projet</div>
+
+          <ul>
+            <li>Activation et organisation des routes API.</li>
+            <li>Création des contrôleurs associés aux ressources.</li>
+            <li>Utilisation de ressources API pour structurer les réponses.</li>
+            <li>Vérification manuelle des endpoints avec Bruno.</li>
+          </ul>
+
+          <h3>2.4. Authentification : identifier l'utilisateur</h3>
+
+          <p>
+            L'authentification est le mécanisme qui permet de vérifier
+            l'identité d'un utilisateur. Elle répond à la question :
+            <em>qui effectue cette requête ?</em>
+          </p>
+
+          <p>
+            Elle ne doit pas être confondue avec l'autorisation, qui détermine
+            ce que cet utilisateur a le droit de faire.
+          </p>
+
+          <h4>2.4.1. Vérification du mot de passe</h4>
+
+          <p>
+            Les mots de passe ne doivent jamais être enregistrés en clair dans
+            la base de données. Laravel permet de les hacher avant leur
+            stockage.
+          </p>
+
+          <p>
+            Un hash est une représentation produite par une fonction
+            cryptographique à sens unique. Il ne s'agit pas d'un chiffrement
+            classique que l'on pourrait simplement inverser pour retrouver le
+            mot de passe original.
+          </p>
+
+          <pre><code>// Vérifier un mot de passe saisi
+// à partir de son hash stocké.
+
+Hash::check($motDePasseSaisi, $motDePasseEnregistre);</code></pre>
+
+          <div class="callout">
+            <strong>Point important :</strong>
+            lorsqu'un utilisateur se connecte, le serveur compare le mot de
+            passe fourni avec le hash enregistré. Il ne déchiffre pas le hash.
+          </div>
+
+          <h4>2.4.2. Authentification avec Laravel Sanctum</h4>
+
+          <p>
+            Laravel Sanctum permet notamment de gérer une authentification par
+            tokens personnels. Après une connexion réussie, le serveur peut
+            créer un token associé à l'utilisateur.
+          </p>
+
+          <p>
+            Le client transmet ensuite ce token dans l'en-tête HTTP
+            <code>Authorization</code>, sous la forme :
+          </p>
+
+          <pre><code>Authorization: Bearer VOTRE_TOKEN</code></pre>
+
+          <p>
+            Le middleware d'authentification vérifie le token avant de laisser
+            accéder aux routes protégées.
+          </p>
+
+          <p>
+            Dans le projet, Sanctum a été utilisé pour mettre en place
+            l'authentification par token et protéger certaines opérations. La
+            durée de validité des tokens a également été prise en compte.
+          </p>
+
+          <div class="status done">Réalisé dans le projet</div>
+
+          <h4>2.4.3. Authentification avec JWT</h4>
+
+          <p>
+            JWT signifie JSON Web Token. Il s'agit d'un format de jeton
+            permettant de transporter des informations sous forme de données
+            signées.
+          </p>
+
+          <p>
+            Un JWT est généralement composé de trois parties séparées par des
+            points :
+          </p>
+
+          <pre><code>header.payload.signature</code></pre>
+
+          <ul>
+            <li>
+              <strong>Header :</strong> décrit le type de jeton et l'algorithme
+              utilisé.
+            </li>
+            <li>
+              <strong>Payload :</strong> contient les claims, c'est-à-dire les
+              informations transportées.
+            </li>
+            <li>
+              <strong>Signature :</strong> permet de vérifier l'intégrité du
+              jeton.
+            </li>
+          </ul>
+
+          <p>
+            Le payload est encodé, mais il n'est pas nécessairement chiffré. Il
+            ne faut donc jamais y placer un mot de passe ou une information
+            confidentielle.
+          </p>
+
+          <p>
+            Dans SmartChicken, une seconde méthode d'authentification basée sur
+            JWT a été mise en place. Le modèle utilisateur a été adapté pour
+            fonctionner avec le mécanisme JWT, puis les routes concernées ont
+            été protégées.
+          </p>
+
+          <div class="callout">
+            <strong>Sanctum et JWT ne sont pas interchangeables.</strong>
+            Sanctum utilise ses propres mécanismes de tokens personnels, tandis
+            que JWT repose sur des jetons signés contenant des claims. Les deux
+            approches ont été étudiées dans le projet, mais leur coexistence
+            nécessite une configuration cohérente des guards, des middlewares et
+            des routes.
+          </div>
+
+          <h4>Comparaison synthétique</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Sanctum</th>
+                <th>JWT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nature</td>
+                <td>
+                  Authentification Laravel par tokens personnels ou sessions.
+                </td>
+                <td>Format de jeton signé.</td>
+              </tr>
+              <tr>
+                <td>Gestion</td>
+                <td>Tokens personnels gérés par Laravel.</td>
+                <td>Validation du jeton et de sa signature.</td>
+              </tr>
+              <tr>
+                <td>Révocation</td>
+                <td>Suppression du token côté serveur.</td>
+                <td>
+                  Peut nécessiter une stratégie supplémentaire selon
+                  l'implémentation.
+                </td>
+              </tr>
+              <tr>
+                <td>Usage</td>
+                <td>Applications Laravel et API avec tokens personnels.</td>
+                <td>Architectures utilisant des jetons signés.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>2.5. Autorisation : contrôler les accès</h3>
+
+          <p>
+            Une fois l'utilisateur authentifié, le serveur doit déterminer s'il
+            possède les droits nécessaires pour effectuer l'opération demandée.
+          </p>
+
+          <p>
+            SmartChicken utilise une organisation fondée sur les rôles et les
+            permissions. Les rôles permettent de regrouper les droits associés à
+            différents profils d'utilisateurs.
+          </p>
+
+          <p>Les rôles principaux utilisés dans le projet sont :</p>
+
+          <ul>
+            <li><strong>ADMIN :</strong> administration de l'application.</li>
+            <li>
+              <strong>GERANT :</strong> gestion des opérations de
+              l'exploitation.
+            </li>
+            <li>
+              <strong>CLIENT :</strong> accès aux fonctionnalités destinées aux
+              clients.
+            </li>
+          </ul>
+
+          <p>
+            Un middleware de rôle peut intercepter une requête et vérifier que
+            l'utilisateur authentifié possède le rôle attendu.
+          </p>
+
+          <div class="callout">
+            <strong>Différence fondamentale :</strong>
+            être connecté ne signifie pas avoir accès à toutes les
+            fonctionnalités. Un utilisateur authentifié peut parfaitement
+            recevoir une réponse 403 Forbidden lorsqu'il ne possède pas les
+            droits requis.
+          </div>
+
+          <h3>2.6. Validation des données reçues</h3>
+
+          <p>
+            Une API ne doit jamais considérer les données envoyées par le client
+            comme fiables. Même une interface bien conçue peut envoyer des
+            données incorrectes, et un utilisateur peut contourner complètement
+            cette interface.
+          </p>
+
+          <p>La validation permet notamment de vérifier :</p>
+
+          <ul>
+            <li>La présence des champs obligatoires.</li>
+            <li>Le type et le format des valeurs.</li>
+            <li>Les longueurs maximales autorisées.</li>
+            <li>L'existence d'une référence dans la base de données.</li>
+            <li>Les contraintes métier propres à l'opération.</li>
+          </ul>
+
+          <p>
+            Laravel propose un système de validation permettant de rejeter les
+            données non conformes avant leur traitement.
+          </p>
+
+          <p>
+            Dans une API, une erreur de validation est généralement signalée par
+            le code HTTP 422, accompagné des informations permettant au client
+            de corriger sa requête.
+          </p>
+
+          <h3>2.7. Transactions et cohérence des données</h3>
+
+          <p>
+            Certaines opérations modifient plusieurs enregistrements qui doivent
+            rester cohérents entre eux. C'est notamment le cas de la création
+            d'une commande dans SmartChicken.
+          </p>
+
+          <p>Une commande implique plusieurs opérations :</p>
+
+          <ol>
+            <li>Vérifier les produits demandés.</li>
+            <li>Contrôler les quantités disponibles.</li>
+            <li>Calculer le montant à partir des prix enregistrés en base.</li>
+            <li>Créer la commande.</li>
+            <li>Créer ses lignes de commande.</li>
+            <li>Décrémenter les stocks correspondants.</li>
+          </ol>
+
+          <p>
+            Si une erreur survient au milieu de ce traitement, il ne faut pas
+            laisser une commande partiellement enregistrée ou un stock
+            incorrect.
+          </p>
+
+          <p>
+            Une transaction SQL permet de regrouper ces opérations. Si elles
+            réussissent, la transaction est validée. Si une erreur provoque son
+            annulation, les modifications effectuées dans cette transaction sont
+            annulées.
+          </p>
+
+          <pre><code>DB::transaction(function () {
+    // Vérifier les données.
+    // Créer la commande.
+    // Enregistrer les lignes.
+    // Mettre à jour les stocks.
+});</code></pre>
+
+          <div class="status done">Réalisé dans le projet</div>
+
+          <p>
+            La création des commandes a été organisée autour d'une transaction.
+            Le serveur calcule le montant à partir des prix stockés en base,
+            puis met à jour les quantités disponibles.
+          </p>
+
+          <h3>2.8. Gestion de la concurrence avec lockForUpdate()</h3>
+
+          <p>
+            La concurrence apparaît lorsque plusieurs requêtes tentent de
+            modifier simultanément une même donnée.
+          </p>
+
+          <p>
+            Imaginons un produit dont le stock disponible est de 50 unités. Deux
+            clients peuvent envoyer presque simultanément une commande portant
+            sur ce produit. Si les deux requêtes lisent le stock avant que l'une
+            d'elles ne le modifie, elles risquent de prendre une décision à
+            partir d'une valeur devenue obsolète.
+          </p>
+
+          <p>
+            Pour limiter ce problème, Laravel permet d'utiliser
+            <code>lockForUpdate()</code> dans une transaction. Cette instruction
+            demande un verrouillage des lignes concernées afin d'éviter que
+            plusieurs transactions concurrentes les modifient simultanément sans
+            coordination.
+          </p>
+
+          <pre><code>$produit = Produits::where('id_produit', $id)
+    ->lockForUpdate()
+    ->first();</code></pre>
+
+          <p>
+            Le contrôle du stock doit ensuite être effectué à partir de la
+            valeur lue sous verrou, avant de procéder à la décrémentation.
+          </p>
+
+          <div class="callout">
+            <strong>Attention :</strong>
+            le verrouillage ne remplace pas la validation métier. Il doit être
+            utilisé dans une transaction et accompagné d'un contrôle explicite
+            de la quantité disponible.
+          </div>
+
+          <h3>2.9. Tests de l'API</h3>
+
+          <p>
+            Les tests permettent de vérifier que l'API respecte les
+            comportements attendus. Ils évitent de dépendre uniquement des
+            essais manuels et permettent de détecter les régressions après une
+            modification.
+          </p>
+
+          <p>Deux approches ont été utilisées dans le projet :</p>
+
+          <h4>Tests manuels avec Bruno</h4>
+
+          <p>
+            Bruno permet d'envoyer des requêtes HTTP et d'observer les réponses
+            du serveur. Il a été utilisé pour vérifier les routes, les données
+            retournées, les erreurs et les mécanismes d'authentification.
+          </p>
+
+          <h4>Tests automatisés avec PHPUnit</h4>
+
+          <p>
+            Les tests automatisés exécutent des scénarios prédéfinis et
+            vérifient les résultats à l'aide d'assertions.
+          </p>
+
+          <p>
+            Par exemple, un test peut vérifier qu'un utilisateur authentifié
+            peut consulter une ressource, ou qu'un client ne peut pas effectuer
+            une opération réservée à un administrateur.
+          </p>
+
+          <p>
+            Dans SmartChicken, les tests ont couvert notamment
+            l'authentification, les produits, les blocs, les vaccins, les
+            commandes et les utilisateurs.
+          </p>
+
+          <div class="status done">Résultat obtenu</div>
+
+          <p>
+            La suite de tests fonctionnels a atteint 40 tests réussis pour 177
+            assertions lors de l'exécution complète documentée. Les tests de
+            performance ont été exécutés séparément.
+          </p>
+
+          <h3>2.10. Bonnes pratiques de sécurisation</h3>
+
+          <ul>
+            <li>Ne jamais stocker les mots de passe en clair.</li>
+            <li>Ne jamais exposer les secrets ou tokens dans le dépôt Git.</li>
+            <li>Valider les données côté serveur.</li>
+            <li>Protéger les routes nécessitant une authentification.</li>
+            <li>Vérifier les droits avant chaque opération sensible.</li>
+            <li>
+              Ne pas faire confiance aux identifiants ou prix envoyés par le
+              client.
+            </li>
+            <li>Utiliser des transactions pour les opérations multi-étapes.</li>
+            <li>
+              Limiter les informations techniques exposées dans les erreurs.
+            </li>
+            <li>Tester les cas autorisés et les cas interdits.</li>
+          </ul>
+
+          <h3>2.11. Limites et points de vigilance</h3>
+
+          <p>
+            La présence de mécanismes d'authentification et de contrôle d'accès
+            ne suffit pas à garantir la sécurité complète d'une API. La
+            configuration des guards, la gestion des expirations, la révocation
+            des tokens, la validation des entrées et le contrôle des accès aux
+            ressources doivent être examinés ensemble.
+          </p>
+
+          <p>
+            Le projet a permis de mettre en place plusieurs mécanismes
+            fondamentaux. Toutefois, une revue de sécurité approfondie resterait
+            nécessaire avant toute mise en production.
+          </p>
+
+          <h3>Autoévaluation</h3>
+
+          <ol>
+            <li>
+              Quelle est la différence entre authentification et autorisation ?
+            </li>
+            <li>
+              Pourquoi un hash de mot de passe ne doit-il pas être déchiffré ?
+            </li>
+            <li>Quelle différence existe-t-il entre Sanctum et JWT ?</li>
+            <li>Quel est le rôle d'un middleware dans Laravel ?</li>
+            <li>
+              Pourquoi utiliser une transaction lors de la création d'une
+              commande ?
+            </li>
+            <li>
+              Quel problème cherche-t-on à limiter avec
+              <code>lockForUpdate()</code> ?
+            </li>
+            <li>
+              Pourquoi faut-il valider les données côté serveur même si le
+              frontend les vérifie déjà ?
+            </li>
+          </ol>
+        </section>
+
+        <section id="partie-3" class="content-section">
+          <p class="section-kicker">
+            PARTIE III · GÉNÉRATION ET GESTION DES DONNÉES
+          </p>
+          <h2>3. Factories, Seeders et génération de données</h2>
+
+          <p>
+            Une application ne peut pas être correctement testée avec une base
+            de données vide ou contenant seulement quelques enregistrements. Il
+            est donc nécessaire de disposer de mécanismes permettant de générer
+            des données cohérentes, reproductibles et suffisamment volumineuses.
+          </p>
+
+          <p>
+            Laravel propose notamment les factories et les seeders pour répondre
+            à ce besoin. SmartChicken utilise également des techniques
+            d'insertion en masse afin de réduire le temps nécessaire à la
+            génération de grandes quantités de données.
+          </p>
+
+          <h3>3.1. Comprendre les factories Laravel</h3>
+
+          <p>
+            Une factory est une classe qui définit la manière de générer
+            automatiquement les attributs d'un modèle. Elle utilise généralement
+            Faker pour produire des valeurs réalistes ou aléatoires.
+          </p>
+
+          <p>
+            Par exemple, une factory associée au modèle User peut générer
+            automatiquement un nom, un prénom, une adresse électronique et un
+            identifiant de connexion.
+          </p>
+
+          <p>Les factories permettent principalement de :</p>
+
+          <ul>
+            <li>Créer rapidement des données de test.</li>
+            <li>Éviter de saisir manuellement chaque enregistrement.</li>
+            <li>Produire plusieurs variantes d'une même entité.</li>
+            <li>Générer des relations entre les modèles.</li>
+            <li>Faciliter la préparation des tests automatisés.</li>
+          </ul>
+
+          <h4>3.1.1. Structure d'une factory</h4>
+
+          <p>
+            Une factory Laravel hérite généralement de
+            <code>Illuminate\Database\Eloquent\Factories\Factory</code>. Sa
+            méthode <code>definition()</code> retourne un tableau d'attributs
+            correspondant au modèle associé.
+          </p>
+
+          <pre><code>public function definition(): array
+{
+    return [
+        'nom_user' => fake()->lastName(),
+        'prenom_user' => fake()->firstName(),
+        'email_user' => fake()->unique()->safeEmail(),
+    ];
+}</code></pre>
+
+          <p>
+            Cet exemple est illustratif. Dans SmartChicken, les champs et
+            contraintes ont été adaptés à la structure réelle de la table
+            utilisateur.
+          </p>
+
+          <h4>3.1.2. Différence entre make() et create()</h4>
+
+          <p>
+            Deux méthodes sont particulièrement importantes lorsqu'on utilise
+            les factories.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Méthode</th>
+                <th>Comportement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>make()</code></td>
+                <td>
+                  Construit une instance du modèle sans l'enregistrer en base.
+                </td>
+              </tr>
+              <tr>
+                <td><code>create()</code></td>
+                <td>Construit le modèle puis l'enregistre en base.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <pre><code>// Générer un objet sans insertion SQL.
+$user = User::factory()->make();
+
+// Générer et enregistrer un utilisateur.
+$user = User::factory()->create();</code></pre>
+
+          <div class="callout">
+            <strong>À retenir :</strong>
+            <code>make()</code> est particulièrement utile lorsqu'on souhaite
+            préparer plusieurs objets avant de les insérer en une seule
+            opération. <code>create()</code> est plus direct lorsqu'on veut
+            enregistrer immédiatement un modèle avec Eloquent.
+          </div>
+
+          <h3>3.2. Les factories dans SmartChicken</h3>
+
+          <p>
+            Plusieurs factories ont été développées pour les entités principales
+            du projet.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Factory</th>
+                <th>Modèle associé</th>
+                <th>Utilisation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UserFactory</td>
+                <td>User</td>
+                <td>Génération des comptes utilisateurs.</td>
+              </tr>
+              <tr>
+                <td>BlocFactory</td>
+                <td>Blocs</td>
+                <td>Génération des blocs d'exploitation.</td>
+              </tr>
+              <tr>
+                <td>VaccinFactory</td>
+                <td>Vaccins</td>
+                <td>Génération des données de vaccination.</td>
+              </tr>
+              <tr>
+                <td>ProduitsFactory</td>
+                <td>Produits</td>
+                <td>Génération des produits et de leurs relations.</td>
+              </tr>
+              <tr>
+                <td>CommandesFactory</td>
+                <td>Commandes</td>
+                <td>Génération des commandes et de leurs lignes.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>3.2.1. Personnalisation de UserFactory</h4>
+
+          <p>
+            La factory utilisateur a nécessité une adaptation particulière. Les
+            utilisateurs de SmartChicken possèdent notamment un identifiant de
+            connexion, un mot de passe haché et un statut.
+          </p>
+
+          <p>
+            La factory génère également des identifiants uniques afin d'éviter
+            les conflits de valeurs lors des insertions.
+          </p>
+
+          <p>Une méthode d'état permet de produire un utilisateur suspendu :</p>
+
+          <pre><code>public function suspendu(): static
+{
+    return $this->state([
+        'statut_user' => 'SUSPENDU',
+    ]);
+}</code></pre>
+
+          <p>
+            Une autre méthode, <code>avecRole()</code>, permet d'associer un
+            rôle à l'utilisateur après sa création. Cette logique utilise
+            notamment la relation Eloquent entre User et Roles.
+          </p>
+
+          <h4>3.2.2. Les états des factories</h4>
+
+          <p>
+            Un état permet de modifier certains attributs de la factory sans
+            devoir créer une nouvelle factory pour chaque variante.
+          </p>
+
+          <p>
+            Dans ProduitsFactory, des états ont notamment été prévus pour
+            générer des produits d'un type particulier ou des produits en
+            rupture de stock.
+          </p>
+
+          <pre><code>// Exemples d'utilisation des états.
+Produits::factory()
+    ->count(10)
+    ->enRupture()
+    ->create();</code></pre>
+
+          <p>
+            Cette utilisation suppose que l'état <code>enRupture()</code>
+            est défini dans la factory du projet.
+          </p>
+
+          <h4>3.2.3. Génération des relations</h4>
+
+          <p>
+            Les factories peuvent également créer des relations entre les
+            modèles. Par exemple, une commande peut être associée à un
+            utilisateur et posséder plusieurs lignes de commande.
+          </p>
+
+          <p>
+            Dans SmartChicken, CommandesFactory a été personnalisée pour générer
+            des commandes et leurs lignes. La méthode
+            <code>avecLignes()</code> permet de préciser le nombre de lignes à
+            créer.
+          </p>
+
+          <p>
+            Le montant total est calculé à partir des quantités et des prix des
+            produits associés. Cette approche permet de produire des commandes
+            dont les données sont cohérentes.
+          </p>
+
+          <div class="callout">
+            <strong>Point de vigilance :</strong>
+            les factories ne garantissent pas automatiquement la cohérence
+            métier. Les relations, contraintes, valeurs uniques et calculs
+            doivent être correctement définis.
+          </div>
+
+          <h3>3.3. Les seeders Laravel</h3>
+
+          <p>
+            Une factory définit comment générer un enregistrement. Un seeder
+            définit quelles données doivent être insérées dans la base de
+            données et dans quel ordre.
+          </p>
+
+          <p>Les seeders sont particulièrement utiles pour préparer :</p>
+
+          <ul>
+            <li>Les rôles et permissions initiaux.</li>
+            <li>Les comptes de démonstration.</li>
+            <li>Les données nécessaires au fonctionnement de l'application.</li>
+            <li>Les jeux de données utilisés pendant les tests.</li>
+          </ul>
+
+          <h4>3.3.1. Organisation des seeders du projet</h4>
+
+          <p>
+            SmartChicken utilise plusieurs seeders ayant des responsabilités
+            distinctes.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Seeder</th>
+                <th>Responsabilité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RolesSeeder</td>
+                <td>Initialisation des rôles et permissions.</td>
+              </tr>
+              <tr>
+                <td>AdminSeeder</td>
+                <td>Création ou mise à jour des comptes de démonstration.</td>
+              </tr>
+              <tr>
+                <td>FermeDemoSeeder</td>
+                <td>
+                  Création des données de démonstration de l'exploitation.
+                </td>
+              </tr>
+              <tr>
+                <td>ChargeSeeder</td>
+                <td>Génération d'un volume important de données.</td>
+              </tr>
+              <tr>
+                <td>DatabaseSeeder</td>
+                <td>Orchestration des seeders principaux.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>3.3.2. Ordre d'exécution</h4>
+
+          <p>
+            L'ordre d'exécution des seeders est important lorsqu'une table
+            dépend d'une autre. Par exemple, les utilisateurs doivent pouvoir
+            être associés à des rôles déjà existants.
+          </p>
+
+          <p>
+            Le DatabaseSeeder du projet appelle notamment RolesSeeder,
+            AdminSeeder et FermeDemoSeeder.
+          </p>
+
+          <pre><code>public function run(): void
+{
+    $this->call([
+        RolesSeeder::class,
+        AdminSeeder::class,
+        FermeDemoSeeder::class,
+    ]);
+}</code></pre>
+
+          <p>
+            Cet extrait illustre l'orchestration des trois seeders principaux.
+            ChargeSeeder est exécuté séparément pour les essais de génération à
+            grande échelle.
+          </p>
+
+          <h3>3.4. Tinker : expérimenter avec les modèles</h3>
+
+          <p>
+            Laravel Tinker est un environnement interactif permettant d'exécuter
+            du code PHP directement dans le contexte de l'application. Il est
+            très utile pour tester rapidement les modèles, les factories et les
+            relations.
+          </p>
+
+          <pre><code>php artisan tinker</code></pre>
+
+          <p>Quelques opérations courantes :</p>
+
+          <pre><code>// Compter les produits.
+Produits::count();
+
+// Générer un utilisateur sans l'enregistrer.
+User::factory()->make();
+
+// Créer un produit.
+Produits::factory()->create();
+
+// Compter les blocs.
+Blocs::count();</code></pre>
+
+          <p>
+            Tinker a notamment été utilisé pour vérifier le comportement des
+            factories, le nombre de données générées et les résultats des
+            opérations de seeding.
+          </p>
+
+          <div class="callout">
+            <strong>Précaution :</strong>
+            Tinker exécute réellement les opérations sur la base configurée. Une
+            commande <code>create()</code> ou une suppression peut donc modifier
+            définitivement les données.
+          </div>
+
+          <h3>3.5. Génération de données à grande échelle</h3>
+
+          <p>
+            Les factories et seeders classiques sont adaptés à la création de
+            données de démonstration. Cependant, leur utilisation directe peut
+            devenir coûteuse lorsqu'il faut générer plusieurs dizaines de
+            milliers d'enregistrements.
+          </p>
+
+          <p>
+            Dans ce contexte, il est intéressant de comparer deux approches :
+          </p>
+
+          <ul>
+            <li>Créer chaque enregistrement avec Eloquent.</li>
+            <li>
+              Préparer les données puis les insérer par lots avec le Query
+              Builder.
+            </li>
+          </ul>
+
+          <h4>3.5.1. Pourquoi create() peut devenir coûteux</h4>
+
+          <p>
+            Lorsqu'on utilise <code>create()</code>, Eloquent construit une
+            instance de modèle et effectue son enregistrement. Ce fonctionnement
+            offre plusieurs avantages :
+          </p>
+
+          <ul>
+            <li>Utilisation des relations Eloquent.</li>
+            <li>Déclenchement des événements du modèle.</li>
+            <li>Application des mutateurs et casts.</li>
+            <li>Possibilité d'exécuter des traitements associés au modèle.</li>
+          </ul>
+
+          <p>
+            En contrepartie, répéter cette opération des milliers de fois peut
+            entraîner un coût supplémentaire en mémoire, en traitement PHP et en
+            requêtes SQL.
+          </p>
+
+          <h4>3.5.2. Insertion en masse avec insert()</h4>
+
+          <p>
+            Le Query Builder permet d'insérer plusieurs lignes dans une table à
+            partir d'un tableau de données.
+          </p>
+
+          <pre><code>DB::table('produits')->insert($produits);</code></pre>
+
+          <p>
+            Cette approche réduit le nombre d'opérations d'insertion
+            individuelles. Elle est particulièrement adaptée à la génération de
+            gros volumes de données lorsque les traitements Eloquent ne sont pas
+            nécessaires.
+          </p>
+
+          <div class="callout">
+            <strong>Limite importante :</strong>
+            <code>DB::table()->insert()</code> ne déclenche pas les événements
+            Eloquent et ne passe pas par les mutateurs ou casts des modèles. Les
+            données doivent donc être préparées correctement avant l'insertion.
+          </div>
+
+          <h3>3.6. Benchmark : comparer plusieurs méthodes d'insertion</h3>
+
+          <p>
+            Un benchmark consiste à mesurer les performances de plusieurs
+            méthodes dans des conditions définies afin de comparer leurs
+            comportements.
+          </p>
+
+          <p>Dans SmartChicken, trois méthodes ont été comparées :</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Méthode</th>
+                <th>Principe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>
+                  Création des produits avec Eloquent et génération des
+                  relations.
+                </td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>
+                  Création avec Eloquent en réutilisant les identifiants des
+                  relations.
+                </td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>
+                  Préparation avec make(), puis insertion par lots avec
+                  insert().
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Résultats mesurés pour 5 000 produits</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Méthode</th>
+                <th>Temps mesuré</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>30 577,952 ms</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>9 157,5116 ms</td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>3 123,264 ms</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            La méthode C a été la plus rapide dans cette expérience. Elle a
+            nécessité environ 9,79 fois moins de temps que la méthode A et
+            environ 2,93 fois moins que la méthode B.
+          </p>
+
+          <p>
+            La réutilisation des identifiants des relations a également amélioré
+            les performances de la méthode B par rapport à la méthode A.
+          </p>
+
+          <div class="callout">
+            <strong>Interprétation :</strong>
+            l'insertion en masse est intéressante lorsque le volume de données
+            est important et que l'on peut se passer des traitements
+            automatiques d'Eloquent. Elle ne doit pas être choisie uniquement
+            parce qu'elle est plus rapide dans un benchmark.
+          </div>
+
+          <h3>3.7. Le ChargeSeeder de SmartChicken</h3>
+
+          <p>
+            Le ChargeSeeder a été développé pour produire un volume important de
+            données destiné aux tests de performance et de charge. Il combine
+            plusieurs techniques :
+          </p>
+
+          <ul>
+            <li>Utilisation de factories avec <code>make()</code>.</li>
+            <li>Insertion en masse avec le Query Builder.</li>
+            <li>Insertion par paquets de 500 enregistrements.</li>
+            <li>Utilisation de transactions.</li>
+            <li>Réutilisation des identifiants des entités déjà créées.</li>
+            <li>
+              Désactivation des événements des modèles lorsque cela est
+              nécessaire.
+            </li>
+          </ul>
+
+          <h4>3.7.1. Pourquoi travailler par paquets ?</h4>
+
+          <p>
+            Insérer des dizaines de milliers de lignes en une seule opération
+            peut augmenter fortement la consommation de mémoire et dépasser
+            certaines limites du système de base de données.
+          </p>
+
+          <p>
+            L'insertion par paquets consiste à découper le volume total en
+            groupes de taille limitée.
+          </p>
+
+          <pre><code>$paquet = 500;
+
+foreach (array_chunk($donnees, $paquet) as $lot) {
+    DB::table('produits')->insert($lot);
+}</code></pre>
+
+          <p>
+            Cet exemple illustre le principe utilisé dans le projet. Le
+            découpage permet de mieux contrôler la taille des opérations.
+          </p>
+
+          <h4>3.7.2. Utilisation des transactions</h4>
+
+          <p>
+            Le ChargeSeeder regroupe les opérations de certaines étapes dans des
+            transactions. Cela permet de préserver la cohérence des données si
+            une opération échoue.
+          </p>
+
+          <p>
+            Une transaction doit toutefois être dimensionnée correctement : une
+            transaction trop volumineuse peut également entraîner une
+            consommation importante de ressources et prolonger le verrouillage
+            des données.
+          </p>
+
+          <h4>3.7.3. Paramétrage du volume</h4>
+
+          <p>
+            Le volume de données à générer peut être adapté à l'aide de
+            variables d'environnement :
+          </p>
+
+          <pre><code>CHARGE_CLIENTS=2000
+CHARGE_PRODUITS=10000
+CHARGE_COMMANDES=5000</code></pre>
+
+          <p>
+            Ces valeurs constituent les paramètres par défaut du seeder. Elles
+            peuvent être modifiées pour réaliser des expériences avec différents
+            volumes.
+          </p>
+
+          <h3>3.8. Résultat de génération dans SmartChicken</h3>
+
+          <p>
+            Après adaptation du générateur de données et correction d'un
+            problème de génération de valeurs uniques pour les blocs, le projet
+            a atteint le seuil demandé de plus de 50 000 produits.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Résultat final vérifié</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Utilisateurs</td>
+                <td>12 034</td>
+              </tr>
+              <tr>
+                <td>Blocs</td>
+                <td>45</td>
+              </tr>
+              <tr>
+                <td>Vaccins</td>
+                <td>31</td>
+              </tr>
+              <tr>
+                <td>Produits</td>
+                <td>50 060</td>
+              </tr>
+              <tr>
+                <td>Commandes</td>
+                <td>30</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Le total de 50 060 produits comprend les 50 001 produits générés par
+            ChargeSeeder et les 59 produits créés par le seeder de
+            démonstration.
+          </p>
+
+          <p>
+            Ce résultat a été vérifié directement dans la base avec une requête
+            de comptage exécutée depuis Tinker.
+          </p>
+
+          <div class="status done">Objectif de volume atteint</div>
+
+          <h3>3.9. Difficultés rencontrées et corrections</h3>
+
+          <h4>Problème de génération de valeurs uniques</h4>
+
+          <p>
+            Lors d'une seconde génération de données, Faker a rencontré une
+            exception indiquant qu'il ne parvenait plus à produire une valeur
+            unique après plusieurs tentatives.
+          </p>
+
+          <p>
+            Le problème venait de la génération des libellés de blocs à partir
+            de mots aléatoires. L'espace de valeurs disponibles était trop
+            limité pour le nombre de valeurs uniques demandé.
+          </p>
+
+          <p>
+            La génération a été remplacée par un identifiant numérique associé à
+            un préfixe :
+          </p>
+
+          <pre><code>'label_bloc' => 'Bloc-' . fake()->unique()->numerify('######'),</code></pre>
+
+          <p>
+            Cette modification a permis de générer les blocs nécessaires sans
+            rencontrer la même limite dans l'expérience réalisée.
+          </p>
+
+          <h4>Attention à la réexécution des seeders</h4>
+
+          <p>
+            Le ChargeSeeder n'est pas conçu pour être idempotent. Cela signifie
+            que son exécution répétée peut ajouter de nouvelles données au lieu
+            de retrouver exactement l'état initial.
+          </p>
+
+          <p>
+            Pour repartir d'une base propre pendant l'expérience, la commande
+            suivante a été utilisée :
+          </p>
+
+          <pre><code>php artisan migrate:fresh --seed</code></pre>
+
+          <p>
+            Cette commande supprime les tables, relance les migrations, puis
+            exécute le DatabaseSeeder. Le ChargeSeeder a ensuite été lancé
+            séparément.
+          </p>
+
+          <div class="callout">
+            <strong>Attention :</strong>
+            <code>migrate:fresh</code> supprime toutes les tables de la base
+            ciblée. Cette commande doit être utilisée uniquement dans un
+            environnement de développement ou de test dont les données peuvent
+            être détruites.
+          </div>
+
+          <h3>3.10. Bonnes pratiques à retenir</h3>
+
+          <ul>
+            <li>Associer chaque factory au bon modèle.</li>
+            <li>Respecter les contraintes de la base de données.</li>
+            <li>Créer les entités dépendantes dans le bon ordre.</li>
+            <li>Utiliser les états pour produire des variantes cohérentes.</li>
+            <li>
+              Préférer make() et insert() pour les générations massives adaptées
+              à ce traitement.
+            </li>
+            <li>Découper les grosses insertions en paquets.</li>
+            <li>Encadrer les opérations sensibles dans des transactions.</li>
+            <li>Contrôler les volumes générés après chaque seeding.</li>
+            <li>
+              Ne jamais exécuter un seeder destructif sur une base de
+              production.
+            </li>
+            <li>
+              Vérifier si un seeder peut être exécuté plusieurs fois sans créer
+              de doublons.
+            </li>
+          </ul>
+
+          <h3>Autoévaluation</h3>
+
+          <ol>
+            <li>
+              Quelle différence existe-t-il entre une factory et un seeder ?
+            </li>
+            <li>Quelle différence existe-t-il entre make() et create() ?</li>
+            <li>Pourquoi Faker propose-t-il une méthode unique() ?</li>
+            <li>
+              Pourquoi l'insertion par lots peut-elle être plus rapide qu'une
+              succession de create() ?
+            </li>
+            <li>
+              Quels traitements Eloquent ne sont pas exécutés par
+              DB::table()->insert() ?
+            </li>
+            <li>Pourquoi découper une insertion massive en paquets ?</li>
+            <li>Quel est le risque d'un seeder non idempotent ?</li>
+            <li>
+              Pourquoi ne faut-il pas exécuter migrate:fresh sur une base de
+              production ?
+            </li>
+          </ol>
+        </section>
+
+        <section id="partie-4" class="content-section">
+          <p class="section-kicker">PARTIE IV · ÉVALUATION DES PERFORMANCES</p>
+          <h2>4. Tests et évaluation des performances</h2>
+
+          <p>
+            Une API fonctionnelle n'est pas nécessairement une API performante.
+            Elle peut répondre correctement à quelques utilisateurs tout en
+            rencontrant des difficultés lorsque le nombre de requêtes augmente.
+          </p>
+
+          <p>
+            Cette partie présente les méthodes utilisées pour évaluer
+            SmartChicken : tests automatisés, analyse des requêtes SQL, mesures
+            de temps de réponse, simulation de charge HTTP et vérification du
+            comportement en situation de concurrence.
+          </p>
+
+          <h3>4.1. Comprendre les performances d'une API</h3>
+
+          <p>
+            Les performances d'une API représentent sa capacité à traiter
+            efficacement les requêtes qui lui sont adressées. Plusieurs
+            indicateurs permettent de les évaluer.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Signification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Latence</td>
+                <td>
+                  Temps nécessaire pour obtenir une réponse à une requête.
+                </td>
+              </tr>
+              <tr>
+                <td>Throughput</td>
+                <td>Volume de requêtes traité pendant une période donnée.</td>
+              </tr>
+              <tr>
+                <td>RPS</td>
+                <td>Nombre de requêtes traitées par seconde.</td>
+              </tr>
+              <tr>
+                <td>Taux d'erreur</td>
+                <td>
+                  Proportion de requêtes qui ne se terminent pas comme attendu.
+                </td>
+              </tr>
+              <tr>
+                <td>Consommation mémoire</td>
+                <td>Quantité de mémoire utilisée pendant le traitement.</td>
+              </tr>
+              <tr>
+                <td>Utilisation CPU</td>
+                <td>Part des ressources processeur mobilisées.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>4.1.1. Comprendre les percentiles</h4>
+
+          <p>
+            Une moyenne ne suffit pas toujours à décrire les performances.
+            Certaines requêtes peuvent être beaucoup plus lentes que les autres.
+            Les percentiles permettent d'observer cette distribution.
+          </p>
+
+          <ul>
+            <li>
+              <strong>P50 :</strong> 50 % des requêtes ont une latence
+              inférieure ou égale à cette valeur.
+            </li>
+            <li>
+              <strong>P90 :</strong> 90 % des requêtes ont une latence
+              inférieure ou égale à cette valeur.
+            </li>
+            <li>
+              <strong>P95 :</strong> 95 % des requêtes ont une latence
+              inférieure ou égale à cette valeur.
+            </li>
+            <li>
+              <strong>P99 :</strong> 99 % des requêtes ont une latence
+              inférieure ou égale à cette valeur.
+            </li>
+          </ul>
+
+          <p>
+            Le P99 permet notamment d'observer les requêtes les plus lentes,
+            sans se limiter à la moyenne générale.
+          </p>
+
+          <div class="callout">
+            <strong>Exemple :</strong>
+            si le P95 est de 500 ms, cela signifie que 95 % des requêtes
+            mesurées ont été traitées en 500 ms ou moins. Les 5 % restantes ont
+            nécessité davantage de temps.
+          </div>
+
+          <h3>4.2. Identifier les problèmes de performance</h3>
+
+          <p>Plusieurs facteurs peuvent ralentir une API :</p>
+
+          <ul>
+            <li>Un trop grand nombre de requêtes SQL.</li>
+            <li>Des requêtes SQL mal optimisées.</li>
+            <li>La récupération inutile de grandes quantités de données.</li>
+            <li>Le chargement répétitif de relations Eloquent.</li>
+            <li>Des traitements PHP coûteux.</li>
+            <li>Une mauvaise gestion de la concurrence.</li>
+            <li>Des ressources matérielles limitées.</li>
+          </ul>
+
+          <h4>4.2.1. Le problème N+1</h4>
+
+          <p>
+            Le problème N+1 apparaît lorsqu'une requête récupère une collection
+            d'enregistrements, puis déclenche une requête supplémentaire pour
+            chaque élément afin de charger une relation.
+          </p>
+
+          <p>
+            Par exemple, afficher 100 produits puis récupérer séparément le bloc
+            associé à chacun peut provoquer une succession de requêtes SQL.
+          </p>
+
+          <p>
+            Laravel propose le chargement anticipé des relations, appelé
+            <em>eager loading</em>, avec la méthode <code>with()</code>.
+          </p>
+
+          <pre><code>$produits = Produits::with('bloc')->get();</code></pre>
+
+          <p>
+            Cette approche permet de charger les produits et leurs blocs
+            associés sans exécuter une requête distincte pour chaque produit.
+          </p>
+
+          <p>
+            Dans SmartChicken, le contrôleur des produits utilise
+            <code>with('bloc')</code>. Le contrôleur des commandes utilise
+            également <code>withCount('lignes')</code> pour récupérer le nombre
+            de lignes associées sans charger inutilement toutes les lignes de
+            commande.
+          </p>
+
+          <div class="status done">Optimisations réalisées</div>
+
+          <h3>4.3. Mesurer les performances avec PHPUnit</h3>
+
+          <p>
+            Les tests automatisés ne servent pas uniquement à vérifier les
+            réponses HTTP. Ils peuvent également contrôler certains critères de
+            performance, comme le nombre de requêtes SQL ou la durée
+            d'exécution.
+          </p>
+
+          <p>
+            Dans SmartChicken, un groupe de tests dédié aux performances a été
+            créé dans :
+          </p>
+
+          <pre><code>tests/
+└── Feature/
+    └── Performance/
+        └── ChargeApiTest.php</code></pre>
+
+          <h4>4.3.1. Préparation de l'environnement de test</h4>
+
+          <p>
+            Les tests utilisent une base SQLite en mémoire et le trait
+            <code>RefreshDatabase</code> pour préparer un environnement de test
+            isolé.
+          </p>
+
+          <p>
+            Les seeders nécessaires sont exécutés afin de disposer d'un volume
+            de données adapté aux scénarios.
+          </p>
+
+          <p>
+            Cette séparation évite de réaliser les tests sur la base de
+            développement contenant les données utilisées au quotidien.
+          </p>
+
+          <h4>4.3.2. Mesurer le nombre de requêtes SQL</h4>
+
+          <p>
+            Laravel permet d'activer le journal des requêtes avec
+            <code>DB::enableQueryLog()</code>, puis de récupérer les requêtes
+            exécutées avec <code>DB::getQueryLog()</code>.
+          </p>
+
+          <pre><code>DB::enableQueryLog();
+
+// Exécuter le traitement à mesurer.
+
+$nombreRequetes = count(DB::getQueryLog());</code></pre>
+
+          <p>
+            Cette technique permet de détecter certaines régressions, notamment
+            lorsqu'une modification provoque une augmentation inattendue du
+            nombre de requêtes SQL.
+          </p>
+
+          <h4>4.3.3. Mesurer le temps d'exécution</h4>
+
+          <p>
+            La fonction <code>hrtime()</code> fournit une horloge haute
+            résolution adaptée aux mesures de durée.
+          </p>
+
+          <pre><code>$debut = hrtime(true);
+
+// Traitement à mesurer.
+
+$fin = hrtime(true);
+
+$dureeMs = ($fin - $debut) / 1_000_000;</code></pre>
+
+          <p>
+            La différence entre les deux valeurs représente une durée exprimée
+            initialement en nanosecondes. La division par 1 000 000 permet de
+            convertir le résultat en millisecondes.
+          </p>
+
+          <h3>4.4. Scénarios de tests de performance SmartChicken</h3>
+
+          <p>
+            Quatre scénarios ont été développés dans
+            <code>ChargeApiTest.php</code>.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Scénario</th>
+                <th>Objectif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Catalogue</td>
+                <td>
+                  Vérifier le filtrage, la pagination et le temps de réponse.
+                </td>
+              </tr>
+              <tr>
+                <td>Dernière page</td>
+                <td>
+                  Vérifier le comportement du catalogue sur une page éloignée.
+                </td>
+              </tr>
+              <tr>
+                <td>Consultation des commandes</td>
+                <td>
+                  Vérifier la récupération de 100 commandes avec un nombre
+                  limité de requêtes SQL.
+                </td>
+              </tr>
+              <tr>
+                <td>Création de commande</td>
+                <td>
+                  Vérifier la création d'une commande et la décrémentation du
+                  stock.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Les tests vérifient notamment les codes de réponse, le nombre
+            d'éléments retournés, le nombre de requêtes SQL et des seuils de
+            durée d'exécution.
+          </p>
+
+          <h4>Exécution du groupe de tests</h4>
+
+          <pre><code>php artisan test --group=charge</code></pre>
+
+          <p>L'exécution documentée a produit les résultats suivants :</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tests réussis</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>Assertions</td>
+                <td>16</td>
+              </tr>
+              <tr>
+                <td>Durée totale</td>
+                <td>67,20 secondes</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="status done">4 tests réussis · 16 assertions</div>
+
+          <p>
+            Ces résultats montrent que les scénarios définis respectent les
+            assertions et les seuils configurés dans cet environnement de test.
+            Ils ne garantissent pas à eux seuls les mêmes performances sur un
+            serveur de production.
+          </p>
+
+          <h3>4.5. Simulation de charge HTTP avec Loadtest</h3>
+
+          <p>
+            Les tests PHPUnit précédents vérifient le comportement de
+            l'application dans un environnement contrôlé. Ils ne reproduisent
+            pas nécessairement les conditions d'accès simultané de plusieurs
+            clients à un serveur HTTP.
+          </p>
+
+          <p>
+            Pour compléter ces tests, l'outil Loadtest a été utilisé afin de
+            simuler l'envoi d'un grand nombre de requêtes HTTP.
+          </p>
+
+          <h4>4.5.1. Installation de Loadtest</h4>
+
+          <p>
+            Loadtest est un outil Node.js permettant de générer des requêtes
+            HTTP et d'observer plusieurs indicateurs de performance.
+          </p>
+
+          <pre><code>npm install -g loadtest</code></pre>
+
+          <p>Dans cette expérience, le serveur Laravel a été démarré avec :</p>
+
+          <pre><code>php artisan serve</code></pre>
+
+          <p>
+            Une adaptation a été nécessaire sous Windows : le mécanisme
+            <code>PHP_CLI_SERVER_WORKERS</code> proposé dans la fiche n'a pas pu
+            être utilisé comme prévu avec le serveur PHP intégré. Les essais ont
+            donc été effectués avec le serveur lancé directement.
+          </p>
+
+          <div class="callout">
+            <strong>Limite expérimentale :</strong>
+            le serveur intégré de PHP est adapté au développement et aux essais,
+            mais ne représente pas une configuration de production. Les
+            résultats obtenus doivent être interprétés dans ce contexte.
+          </div>
+
+          <h3>4.6. Test de charge du catalogue public</h3>
+
+          <p>
+            Le premier scénario consiste à envoyer 2 000 requêtes HTTP vers
+            l'endpoint public du catalogue des produits.
+          </p>
+
+          <pre><code>npx loadtest -n 2000 -c 10 "http://127.0.0.1:8000/api/produits?per_page=20"</code></pre>
+
+          <p>Les paramètres utilisés sont :</p>
+
+          <ul>
+            <li><code>-n 2000</code> : nombre total de requêtes.</li>
+            <li><code>-c 10</code> : niveau de concurrence demandé.</li>
+            <li>
+              <code>per_page=20</code> : nombre de produits demandés par page.
+            </li>
+          </ul>
+
+          <h4>Résultats mesurés</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nombre de requêtes</td>
+                <td>2 000</td>
+              </tr>
+              <tr>
+                <td>Erreurs signalées</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Temps total</td>
+                <td>149,999 s</td>
+              </tr>
+              <tr>
+                <td>Latence moyenne</td>
+                <td>2 969 ms</td>
+              </tr>
+              <tr>
+                <td>RPS effectif</td>
+                <td>13</td>
+              </tr>
+              <tr>
+                <td>P50</td>
+                <td>2 957 ms</td>
+              </tr>
+              <tr>
+                <td>P90</td>
+                <td>3 168 ms</td>
+              </tr>
+              <tr>
+                <td>P95</td>
+                <td>3 245 ms</td>
+              </tr>
+              <tr>
+                <td>P99</td>
+                <td>3 334 ms</td>
+              </tr>
+              <tr>
+                <td>Latence maximale</td>
+                <td>4 624 ms</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="status done">2 000 requêtes · 0 erreur signalée</div>
+
+          <p>
+            Le serveur a traité les 2 000 requêtes sans erreur signalée par
+            Loadtest. Cependant, la latence moyenne est proche de trois
+            secondes, ce qui reste élevé pour un endpoint de consultation de
+            catalogue.
+          </p>
+
+          <p>
+            L'outil a également affiché une valeur de 40 clients concurrents,
+            alors que la commande demandait une concurrence de 10. Cette
+            différence doit être prise en compte dans l'interprétation : le
+            niveau de concurrence effectivement appliqué mérite une vérification
+            avant toute comparaison rigoureuse.
+          </p>
+
+          <h3>4.7. Test de charge d'une route protégée</h3>
+
+          <p>
+            Le deuxième scénario concerne la consultation des commandes par un
+            utilisateur authentifié.
+          </p>
+
+          <p>
+            Contrairement au catalogue public, cette route nécessite un token
+            d'authentification transmis dans l'en-tête HTTP.
+          </p>
+
+          <pre><code>npx loadtest -n 1000 -c 10 ^
+-H "Authorization: Bearer VOTRE_TOKEN" ^
+-H "Accept: application/json" ^
+"http://127.0.0.1:8000/api/commandes?per_page=20"</code></pre>
+
+          <p>
+            Sur PowerShell, cette commande peut être saisie sur une seule ligne
+            pour éviter les différences de syntaxe de continuation entre les
+            terminaux.
+          </p>
+
+          <h4>Résultats mesurés</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nombre de requêtes</td>
+                <td>1 000</td>
+              </tr>
+              <tr>
+                <td>Erreurs signalées</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Temps total</td>
+                <td>54,965 s</td>
+              </tr>
+              <tr>
+                <td>Latence moyenne</td>
+                <td>2 161,3 ms</td>
+              </tr>
+              <tr>
+                <td>RPS effectif</td>
+                <td>18</td>
+              </tr>
+              <tr>
+                <td>P50</td>
+                <td>2 204 ms</td>
+              </tr>
+              <tr>
+                <td>P90</td>
+                <td>2 330 ms</td>
+              </tr>
+              <tr>
+                <td>P95</td>
+                <td>2 368 ms</td>
+              </tr>
+              <tr>
+                <td>P99</td>
+                <td>2 418 ms</td>
+              </tr>
+              <tr>
+                <td>Latence maximale</td>
+                <td>2 438 ms</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="status done">1 000 requêtes · 0 erreur signalée</div>
+
+          <p>
+            Les requêtes ont été traitées sans erreur signalée. Le débit mesuré
+            est de 18 requêtes par seconde et la latence moyenne dépasse deux
+            secondes.
+          </p>
+
+          <p>
+            Cette mesure inclut notamment les traitements liés à
+            l'authentification et à la consultation des commandes. Elle ne
+            permet cependant pas d'isoler précisément le coût de chaque
+            composant.
+          </p>
+
+          <h3>4.8. Test de concurrence sur le stock</h3>
+
+          <p>
+            Le troisième scénario vise à vérifier le comportement de l'API
+            lorsque plusieurs clients tentent de commander simultanément un
+            produit dont le stock est limité.
+          </p>
+
+          <p>
+            Le produit utilisé disposait initialement de 50 unités. Cent
+            requêtes de création de commande ont ensuite été envoyées avec une
+            quantité demandée par requête.
+          </p>
+
+          <p>
+            L'objectif était de vérifier que le système ne valide pas davantage
+            de commandes que le stock disponible.
+          </p>
+
+          <h4>Résultats mesurés</h4>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Indicateur</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Requêtes envoyées</td>
+                <td>100</td>
+              </tr>
+              <tr>
+                <td>Requêtes réussies</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td>Requêtes échouées</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td>Temps total</td>
+                <td>5,802 s</td>
+              </tr>
+              <tr>
+                <td>Latence moyenne</td>
+                <td>1 938,1 ms</td>
+              </tr>
+              <tr>
+                <td>RPS effectif</td>
+                <td>17</td>
+              </tr>
+              <tr>
+                <td>Stock initial</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td>Stock final</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="status done">50 commandes acceptées · 50 rejetées</div>
+
+          <p>
+            Le résultat observé correspond au stock disponible : 50 commandes
+            ont été acceptées et 50 ont échoué. Le stock final est égal à zéro.
+          </p>
+
+          <p>
+            Aucune quantité négative n'a été observée. Ce résultat est cohérent
+            avec le mécanisme transactionnel et le verrouillage des lignes de
+            produits utilisés dans le contrôleur.
+          </p>
+
+          <div class="callout">
+            <strong>Limite de mesure :</strong>
+            Loadtest a signalé 50 erreurs sous la forme <code>-1</code>. Le code
+            HTTP précis de ces réponses n'a pas été établi dans les résultats
+            conservés. Il serait donc incorrect d'affirmer qu'elles
+            correspondent toutes à une réponse 422 ou à un autre statut
+            particulier.
+          </div>
+
+          <h3>4.9. Interprétation globale des résultats</h3>
+
+          <p>Les expériences permettent de dégager plusieurs observations.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Scénario</th>
+                <th>Résultat principal</th>
+                <th>Observation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Catalogue public</td>
+                <td>13 RPS</td>
+                <td>
+                  Latence moyenne élevée malgré l'absence d'erreurs signalées.
+                </td>
+              </tr>
+              <tr>
+                <td>Commandes protégées</td>
+                <td>18 RPS</td>
+                <td>Latence moyenne supérieure à deux secondes.</td>
+              </tr>
+              <tr>
+                <td>Concurrence sur le stock</td>
+                <td>50 succès / 50 échecs</td>
+                <td>Le stock disponible a été respecté dans l'expérience.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Ces résultats montrent que l'API a correctement traité les scénarios
+            testés du point de vue fonctionnel, mais que les latences mesurées
+            restent importantes.
+          </p>
+
+          <p>
+            L'absence d'erreurs HTTP signalées sur les deux premiers tests ne
+            signifie pas que le système peut supporter n'importe quel volume de
+            trafic. Il faudrait notamment tester plusieurs niveaux de
+            concurrence et observer les ressources consommées.
+          </p>
+
+          <h3>4.10. Limites des expériences</h3>
+
+          <p>Les mesures réalisées dépendent de plusieurs facteurs :</p>
+
+          <ul>
+            <li>Les caractéristiques matérielles de la machine.</li>
+            <li>Le système d'exploitation utilisé.</li>
+            <li>Le serveur HTTP de développement.</li>
+            <li>La configuration de PHP et de Laravel.</li>
+            <li>Le moteur et la configuration de la base de données.</li>
+            <li>Le niveau de concurrence réellement appliqué.</li>
+            <li>La présence éventuelle d'autres processus sur la machine.</li>
+          </ul>
+
+          <p>
+            Les tests PHPUnit ont été exécutés avec SQLite en mémoire, tandis
+            que les essais HTTP ont été effectués dans l'environnement local
+            utilisant MariaDB et le serveur de développement Laravel. Les
+            résultats de ces deux environnements ne doivent donc pas être
+            comparés directement.
+          </p>
+
+          <h3>4.11. Perspectives d'amélioration</h3>
+
+          <p>
+            Plusieurs pistes pourraient être étudiées pour améliorer les
+            performances de SmartChicken :
+          </p>
+
+          <ul>
+            <li>Analyser les requêtes SQL avec EXPLAIN.</li>
+            <li>
+              Étudier les index des colonnes utilisées dans les filtres et tris.
+            </li>
+            <li>Réduire les données retournées par les endpoints.</li>
+            <li>Évaluer l'utilisation d'un système de cache.</li>
+            <li>
+              Réaliser les essais avec un serveur HTTP adapté à la production.
+            </li>
+            <li>Mesurer la consommation CPU et mémoire pendant les tests.</li>
+            <li>Répéter les mesures avec plusieurs niveaux de concurrence.</li>
+            <li>Comparer les résultats avant et après chaque optimisation.</li>
+          </ul>
+
+          <div class="status pending">Approfondissements non réalisés</div>
+
+          <p>
+            Les exercices complémentaires portant sur l'ajout et la comparaison
+            d'index SQL n'ont pas été réalisés dans ce travail. Les pistes
+            présentées ici constituent donc des perspectives d'amélioration, et
+            non des optimisations déjà validées.
+          </p>
+
+          <h3>Autoévaluation</h3>
+
+          <ol>
+            <li>
+              Quelle différence existe-t-il entre un test fonctionnel et un test
+              de charge ?
+            </li>
+            <li>Que représente le RPS ?</li>
+            <li>
+              Pourquoi la moyenne de latence ne suffit-elle pas toujours ?
+            </li>
+            <li>
+              Quel problème le chargement anticipé des relations permet-il de
+              limiter ?
+            </li>
+            <li>
+              Pourquoi les résultats SQLite et MariaDB ne sont-ils pas
+              directement comparables ?
+            </li>
+            <li>
+              Quel rôle joue lockForUpdate() dans le scénario de concurrence sur
+              le stock ?
+            </li>
+            <li>
+              Pourquoi un test sans erreur signalée ne prouve-t-il pas qu'une
+              API est performante ?
+            </li>
+            <li>
+              Pourquoi faut-il répéter un benchmark dans des conditions
+              maîtrisées ?
+            </li>
+          </ol>
+        </section>
+
+        <section id="partie-5" class="content-section">
+          <p class="section-kicker">PARTIE V · BILAN TECHNIQUE</p>
+          <h2>5. Bilan technique et retour d'expérience</h2>
+
+          <p>
+            La réalisation de SmartChicken a permis de mettre en pratique
+            plusieurs notions essentielles du développement backend :
+            architecture d'une API REST, gestion des données, authentification,
+            autorisation, tests automatisés et évaluation des performances.
+          </p>
+
+          <p>
+            Cette partie revient sur les principaux résultats du travail, les
+            difficultés rencontrées, les choix techniques effectués et les
+            améliorations envisageables.
+          </p>
+
+          <h3>5.1. Bilan des réalisations</h3>
+
+          <p>
+            Le travail a été organisé autour de quatre objectifs principaux :
+            construire une API fonctionnelle, sécuriser les accès, générer des
+            données de test et évaluer le comportement de l'application.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Domaine</th>
+                <th>Réalisations</th>
+                <th>État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Architecture API</td>
+                <td>Routes, contrôleurs, modèles et ressources API.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Authentification</td>
+                <td>Mécanismes Sanctum et JWT travaillés.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Autorisation</td>
+                <td>Gestion des rôles et middleware de contrôle.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Factories</td>
+                <td>Factories personnalisées pour les principales entités.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Seeders</td>
+                <td>Données de démonstration et génération massive.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Tests fonctionnels</td>
+                <td>Suite complète de 40 tests et 177 assertions.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Tests de performance</td>
+                <td>Quatre scénarios automatisés.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Tests de charge HTTP</td>
+                <td>Trois expériences avec Loadtest.</td>
+                <td>Réalisé</td>
+              </tr>
+              <tr>
+                <td>Index SQL</td>
+                <td>Étude comparative avant/après.</td>
+                <td>Non réalisé</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>5.2. Difficultés rencontrées</h3>
+
+          <h4>5.2.1. Adaptation aux noms réels des colonnes</h4>
+
+          <p>
+            Certaines difficultés sont apparues lorsque les noms utilisés dans
+            les tests ne correspondaient pas exactement aux colonnes présentes
+            dans la base de données.
+          </p>
+
+          <p>
+            Par exemple, une différence entre <code>sexe_user</code> et
+            <code>sexe</code> a provoqué une erreur pendant les tests. Le
+            problème a été corrigé en harmonisant les références avec le schéma
+            réel de la base.
+          </p>
+
+          <p>
+            Cette expérience rappelle qu'un modèle, une migration et les tests
+            doivent utiliser des noms de colonnes cohérents.
+          </p>
+
+          <h4>5.2.2. Gestion des mots de passe</h4>
+
+          <p>
+            Les mots de passe étant hachés avant leur stockage, il n'était pas
+            possible de retrouver directement leur valeur originale à partir de
+            la base de données.
+          </p>
+
+          <p>
+            La vérification a été effectuée avec le mécanisme de comparaison des
+            hashes, plutôt qu'en essayant de déchiffrer les valeurs. Cette
+            distinction est fondamentale pour comprendre la sécurité de
+            l'authentification.
+          </p>
+
+          <h4>5.2.3. Génération de données uniques</h4>
+
+          <p>
+            Faker a rencontré une limite lors de la génération de nombreux
+            libellés de blocs uniques. L'espace de valeurs disponible était
+            insuffisant pour satisfaire toutes les tentatives.
+          </p>
+
+          <p>
+            Le générateur a été adapté afin d'utiliser un préfixe suivi d'un
+            identifiant numérique. Cette correction a permis de produire les
+            données nécessaires à l'expérience.
+          </p>
+
+          <h4>5.2.4. Différences entre environnements</h4>
+
+          <p>
+            Les tests automatisés et les tests HTTP n'ont pas utilisé exactement
+            le même environnement. SQLite en mémoire a été utilisé pour les
+            tests automatisés, tandis que les essais HTTP ont été réalisés avec
+            MariaDB et le serveur de développement Laravel sous Windows.
+          </p>
+
+          <p>
+            Certaines instructions proposées dans la fiche de TP ont également
+            nécessité une adaptation à l'environnement Windows. C'est notamment
+            le cas de la configuration du serveur PHP intégré pour les tests de
+            charge.
+          </p>
+
+          <h3>5.3. Choix techniques et justification</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Choix</th>
+                <th>Justification</th>
+                <th>Limite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Laravel</td>
+                <td>
+                  Fournit une architecture structurée et des outils intégrés.
+                </td>
+                <td>Nécessite de comprendre les conventions du framework.</td>
+              </tr>
+              <tr>
+                <td>API Resources</td>
+                <td>Permettent de contrôler les réponses JSON.</td>
+                <td>
+                  Demandent une définition cohérente des formats retournés.
+                </td>
+              </tr>
+              <tr>
+                <td>Factories</td>
+                <td>Facilitent la génération de données variées.</td>
+                <td>
+                  Les données générées doivent respecter les règles métier.
+                </td>
+              </tr>
+              <tr>
+                <td>Insertion par lots</td>
+                <td>Réduit le coût de génération de grands volumes.</td>
+                <td>Contourne plusieurs mécanismes automatiques d'Eloquent.</td>
+              </tr>
+              <tr>
+                <td>Transactions</td>
+                <td>Protègent la cohérence des opérations multiples.</td>
+                <td>Une transaction trop longue peut pénaliser la base.</td>
+              </tr>
+              <tr>
+                <td>lockForUpdate()</td>
+                <td>Limite les modifications concurrentes non coordonnées.</td>
+                <td>
+                  Peut entraîner une attente ou des blocages entre transactions.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>5.4. Ce que les résultats permettent réellement d'affirmer</h3>
+
+          <p>
+            Les résultats obtenus doivent être interprétés avec prudence. Ils
+            permettent de valider certains comportements dans les conditions des
+            expériences réalisées, mais ne constituent pas une certification
+            générale de qualité ou de performance.
+          </p>
+
+          <ul>
+            <li>
+              La génération de 50 060 produits démontre la capacité du
+              générateur à atteindre le volume demandé dans l'environnement
+              testé.
+            </li>
+            <li>
+              Les 40 tests fonctionnels réussis montrent que les scénarios
+              automatisés définis ont satisfait leurs assertions.
+            </li>
+            <li>
+              Les tests HTTP n'ont pas signalé d'erreur sur les deux scénarios
+              de consultation, mais les latences observées restent élevées.
+            </li>
+            <li>
+              Le test de concurrence a montré que le stock de 50 unités n'a pas
+              été dépassé dans le scénario exécuté.
+            </li>
+          </ul>
+
+          <div class="callout">
+            <strong>Distinction essentielle :</strong>
+            réussir un test ne signifie pas que tous les cas possibles ont été
+            vérifiés. Une conclusion technique doit toujours rester
+            proportionnelle aux preuves disponibles.
+          </div>
+
+          <h3>5.5. Limites identifiées</h3>
+
+          <p>
+            Plusieurs aspects mériteraient un travail supplémentaire avant de
+            considérer SmartChicken comme une application prête à être déployée
+            dans un environnement de production.
+          </p>
+
+          <ul>
+            <li>
+              Réaliser une revue complète de la configuration Sanctum et JWT.
+            </li>
+            <li>Vérifier les règles d'accès à chaque ressource sensible.</li>
+            <li>Renforcer la couverture des tests sur les cas limites.</li>
+            <li>
+              Étudier les index SQL et leur influence sur les performances.
+            </li>
+            <li>Réaliser les tests de charge avec un serveur adapté.</li>
+            <li>Observer la consommation CPU et mémoire.</li>
+            <li>Vérifier la robustesse des seeders et leur réexécution.</li>
+            <li>Documenter précisément les contrats des endpoints.</li>
+          </ul>
+
+          <h3>5.6. Perspectives d'amélioration</h3>
+
+          <p>Les améliorations peuvent être organisées en plusieurs axes.</p>
+
+          <h4>Sécurité</h4>
+          <ul>
+            <li>Uniformiser la stratégie d'authentification.</li>
+            <li>Vérifier les politiques d'autorisation sur les ressources.</li>
+            <li>Mettre en place une gestion rigoureuse des secrets.</li>
+            <li>
+              Prévoir une stratégie de révocation et d'expiration des tokens.
+            </li>
+          </ul>
+
+          <h4>Performances</h4>
+          <ul>
+            <li>Étudier les requêtes SQL les plus coûteuses.</li>
+            <li>Comparer les index avec des mesures avant/après.</li>
+            <li>
+              Évaluer la mise en cache des données fréquemment consultées.
+            </li>
+            <li>Tester plusieurs niveaux de concurrence.</li>
+          </ul>
+
+          <h4>Qualité logicielle</h4>
+          <ul>
+            <li>Améliorer la couverture des tests.</li>
+            <li>
+              Ajouter des tests sur les permissions et les erreurs métier.
+            </li>
+            <li>Documenter les endpoints avec OpenAPI.</li>
+            <li>
+              Automatiser les vérifications avec une intégration continue.
+            </li>
+          </ul>
+
+          <h3>5.7. Compétences mobilisées</h3>
+
+          <p>
+            Ce travail a permis de mettre en pratique plusieurs compétences
+            importantes pour le développement backend :
+          </p>
+
+          <ul>
+            <li>Conception et structuration d'une API REST.</li>
+            <li>Manipulation d'une base de données relationnelle.</li>
+            <li>Utilisation d'un ORM et du Query Builder.</li>
+            <li>Gestion de l'authentification et des autorisations.</li>
+            <li>Génération automatisée de données.</li>
+            <li>Écriture de tests fonctionnels et de performance.</li>
+            <li>Analyse de résultats expérimentaux.</li>
+            <li>Diagnostic et correction d'erreurs.</li>
+          </ul>
+
+          <h3>5.8. Conclusion technique</h3>
+
+          <p>
+            Le développement du backend SmartChicken a permis de parcourir les
+            principales étapes de construction et d'évaluation d'une API
+            Laravel. Au-delà de l'implémentation des fonctionnalités, ce travail
+            a mis en évidence l'importance de la cohérence des données, de la
+            sécurité des accès et de la validation expérimentale.
+          </p>
+
+          <p>
+            Les résultats obtenus constituent une base de travail exploitable.
+            Ils mettent également en évidence des axes d'amélioration, notamment
+            sur les performances HTTP, la configuration de production et
+            l'analyse approfondie de la base de données.
+          </p>
+
+          <p>
+            L'objectif n'est donc pas de présenter une application parfaite,
+            mais de comprendre les mécanismes mis en œuvre, leurs avantages,
+            leurs limites et les améliorations qui pourraient être apportées.
+          </p>
+        </section>
+
+        <section id="partie-6" class="content-section">
+          <span class="section-kicker">PARTIE VI · ÉVALUATION</span>
+          <h2>Évaluer ses acquis et aller plus loin</h2>
+
+          <p>
+            Cette dernière partie permet de vérifier les connaissances acquises
+            pendant le TP et d'identifier les notions qui nécessitent encore du
+            travail.
+          </p>
+
+          <div class="callout">
+            <strong>Consigne :</strong>
+            réponds aux questions sans consulter les parties précédentes. Le
+            quiz permet ensuite d'obtenir ton score et une correction.
+          </div>
+
+          <h3>6.1 · Quiz de compréhension</h3>
+
+          <div class="quiz" id="quiz">
+            <div class="quiz-question" data-question="1">
+              <h4>
+                1. Quel est le rôle principal d'une API Resource dans Laravel ?
+              </h4>
+              <label
+                ><input type="radio" name="q1" value="a" /> Gérer les migrations
+                de la base de données.</label
+              >
+              <label
+                ><input type="radio" name="q1" value="b" /> Transformer les
+                données des modèles en réponses structurées.</label
+              >
+              <label
+                ><input type="radio" name="q1" value="c" /> Authentifier
+                automatiquement les utilisateurs.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="2">
+              <h4>2. Pourquoi les mots de passe sont-ils hachés ?</h4>
+              <label
+                ><input type="radio" name="q2" value="a" /> Pour pouvoir les
+                déchiffrer plus tard.</label
+              >
+              <label
+                ><input type="radio" name="q2" value="b" /> Pour réduire la
+                taille de la base de données.</label
+              >
+              <label
+                ><input type="radio" name="q2" value="c" /> Pour éviter de
+                stocker les mots de passe en clair.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="3">
+              <h4>
+                3. Quelle différence fondamentale existe entre make() et
+                create() ?
+              </h4>
+              <label
+                ><input type="radio" name="q3" value="a" /> make() construit un
+                modèle en mémoire, create() l'enregistre en base.</label
+              >
+              <label
+                ><input type="radio" name="q3" value="b" /> make() supprime un
+                modèle, create() le modifie.</label
+              >
+              <label
+                ><input type="radio" name="q3" value="c" /> Les deux méthodes
+                sont strictement identiques.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="4">
+              <h4>4. À quoi sert une transaction SQL ?</h4>
+              <label
+                ><input type="radio" name="q4" value="a" /> Accélérer
+                systématiquement toutes les requêtes.</label
+              >
+              <label
+                ><input type="radio" name="q4" value="b" /> Regrouper des
+                opérations qui doivent réussir ou être annulées ensemble.</label
+              >
+              <label
+                ><input type="radio" name="q4" value="c" /> Remplacer les
+                relations entre les tables.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="5">
+              <h4>
+                5. Quel problème cherche-t-on à éviter avec with() dans Eloquent
+                ?
+              </h4>
+              <label
+                ><input type="radio" name="q5" value="a" /> Le problème N+1 lié
+                au chargement des relations.</label
+              >
+              <label
+                ><input type="radio" name="q5" value="b" /> Le hachage des mots
+                de passe.</label
+              >
+              <label
+                ><input type="radio" name="q5" value="c" /> La création des
+                migrations.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="6">
+              <h4>
+                6. Pourquoi utiliser lockForUpdate() lors d'une commande ?
+              </h4>
+              <label
+                ><input type="radio" name="q6" value="a" /> Pour empêcher toute
+                lecture du produit.</label
+              >
+              <label
+                ><input type="radio" name="q6" value="b" /> Pour verrouiller la
+                ligne concernée pendant la transaction.</label
+              >
+              <label
+                ><input type="radio" name="q6" value="c" /> Pour supprimer
+                automatiquement le produit après la commande.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="7">
+              <h4>
+                7. Pourquoi l'insertion par lots peut-elle être plus rapide que
+                create() répété ?
+              </h4>
+              <label
+                ><input type="radio" name="q7" value="a" /> Elle évite certaines
+                opérations et interactions individuelles avec Eloquent.</label
+              >
+              <label
+                ><input type="radio" name="q7" value="b" /> Elle désactive
+                définitivement les contraintes SQL.</label
+              >
+              <label
+                ><input type="radio" name="q7" value="c" /> Elle ne nécessite
+                aucune connexion à la base.</label
+              >
+            </div>
+
+            <div class="quiz-question" data-question="8">
+              <h4>8. Que mesure principalement le débit RPS ?</h4>
+              <label
+                ><input type="radio" name="q8" value="a" /> La mémoire RAM
+                utilisée par PHP.</label
+              >
+              <label
+                ><input type="radio" name="q8" value="b" /> Le nombre de
+                requêtes traitées par seconde.</label
+              >
+              <label
+                ><input type="radio" name="q8" value="c" /> Le nombre de tables
+                dans la base.</label
+              >
+            </div>
+
+            <button type="button" id="corriger-quiz" class="btn-primary">
+              Corriger mes réponses
+            </button>
+
+            <div
+              id="quiz-resultat"
+              class="callout"
+              aria-live="polite"
+              hidden></div>
+            <div id="quiz-correction" hidden></div>
+          </div>
+
+          <h3>6.2 · Exercices complémentaires de la fiche TP</h3>
+
+          <p>
+            Les exercices suivants prolongent le travail réalisé. Ils n'ont pas
+            été implémentés dans cette version du projet. Ils constituent des
+            pistes d'approfondissement.
+          </p>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 1 · Filtrer les commandes par période</h4>
+            <p>
+              <strong>Objectif :</strong> permettre de consulter les commandes
+              créées entre deux dates.
+            </p>
+            <p>
+              <strong>Piste :</strong> modifier
+              <code>CommandesController::index()</code> pour récupérer les
+              paramètres de date et utiliser <code>whereDate()</code> ou
+              <code>whereBetween()</code>.
+            </p>
+            <p>
+              <strong>Vérification :</strong> tester une période valide, une
+              période sans résultat et des dates invalides dans Bruno.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 2 · Déconnecter tous les appareils</h4>
+            <p>
+              <strong>Objectif :</strong> supprimer tous les tokens Sanctum d'un
+              utilisateur.
+            </p>
+            <p>
+              <strong>Piste :</strong> comparer
+              <code>currentAccessToken()->delete()</code> et
+              <code>tokens()->delete()</code> dans le contrôleur
+              d'authentification.
+            </p>
+            <p>
+              <strong>Vérification :</strong> connecter le même utilisateur sur
+              plusieurs sessions et vérifier l'effet de la déconnexion globale.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 3 · Annuler une commande</h4>
+            <p>
+              <strong>Objectif :</strong> autoriser un client à annuler
+              uniquement ses propres commandes lorsque leur état le permet.
+            </p>
+            <p>
+              <strong>Piste :</strong> vérifier l'identité du propriétaire et le
+              statut actuel avant toute modification dans
+              <code>CommandesController</code>.
+            </p>
+            <p>
+              <strong>Vérification :</strong> tester une commande appartenant au
+              client, une commande appartenant à un autre utilisateur et une
+              commande déjà livrée ou annulée.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 4 · Tester l'annulation d'une commande</h4>
+            <p>
+              <strong>Objectif :</strong> automatiser la vérification des règles
+              d'annulation.
+            </p>
+            <p>
+              <strong>Piste :</strong> créer des tests PHPUnit couvrant les
+              réponses attendues : 200 pour une annulation autorisée, 403 pour
+              un autre utilisateur et 409 pour un état incompatible.
+            </p>
+            <p>
+              <strong>Vérification :</strong> exécuter les tests et vérifier que
+              les données en base correspondent au résultat attendu.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 5 · Remplacer les helpers par les factories</h4>
+            <p>
+              <strong>Objectif :</strong> simplifier la création des données de
+              test et uniformiser leur génération.
+            </p>
+            <p>
+              <strong>Piste :</strong> examiner les méthodes
+              <code>creerUtilisateur()</code>, <code>creerBloc()</code> et
+              <code>creerProduit()</code> dans <code>tests/TestCase.php</code>,
+              puis les remplacer progressivement par les factories
+              correspondantes.
+            </p>
+            <p>
+              <strong>Vérification :</strong> exécuter toute la suite de tests
+              après chaque remplacement.
+            </p>
+          </article>
+
+          <article class="exercise-card">
+            <span class="status pending">Approfondissement non réalisé</span>
+            <h4>Exercice 6 · Étudier les index SQL</h4>
+            <p>
+              <strong>Objectif :</strong> déterminer si certains index peuvent
+              améliorer les performances des requêtes.
+            </p>
+            <p>
+              <strong>Piste :</strong> identifier les colonnes fréquemment
+              utilisées dans les conditions WHERE, les tris et les jointures.
+              Étudier ensuite les migrations et utiliser
+              <code>EXPLAIN</code> pour analyser les plans d'exécution.
+            </p>
+            <p>
+              <strong>Vérification :</strong> comparer les performances avant et
+              après l'ajout d'un index, sur des volumes identiques.
+            </p>
+          </article>
+
+          <h3>6.3 · Bilan des compétences</h3>
+
+          <p>À la fin de ce parcours, un étudiant devrait être capable de :</p>
+
+          <ul>
+            <li>
+              Expliquer le fonctionnement général d'une API REST avec Laravel.
+            </li>
+            <li>
+              Mettre en place une authentification et protéger des routes.
+            </li>
+            <li>Utiliser les factories et seeders pour générer des données.</li>
+            <li>Écrire des tests automatisés avec PHPUnit.</li>
+            <li>
+              Identifier certains problèmes de performance, notamment N+1.
+            </li>
+            <li>
+              Mesurer les performances d'une API et interpréter les résultats.
+            </li>
+            <li>
+              Expliquer les limites des solutions choisies et proposer des
+              améliorations.
+            </li>
+          </ul>
+
+          <div class="callout">
+            <strong>Conclusion du guide</strong>
+            <p>
+              Construire une API fonctionnelle ne suffit pas. Une application
+              doit également être sécurisée, testable, cohérente et capable de
+              supporter une charge adaptée à son usage.
+            </p>
+            <p>
+              Ce projet SmartChicken constitue une première mise en pratique de
+              ces exigences. Les exercices complémentaires permettent d'aller
+              plus loin et de consolider les compétences acquises.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>SMARTCHICKEN - Documentation pédagogique</p>
+      <p>Projet d'apprentissage Laravel Backend Engineering</p>
+    </footer>
+  </body>
+</html>

@@ -18,7 +18,7 @@ class BlocsFactory extends Factory
     public function definition(): array
     {
         return [
-            'label_bloc' => fake()->unique()->words(2, true),
+            'label_bloc' => 'Bloc-' . fake()->unique()->numerify('######'),
         ];
     }
 }

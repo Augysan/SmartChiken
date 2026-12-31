@@ -26,7 +26,7 @@ class ChargeSeeder extends Seeder
     {
         // Configuration des volumes
         $clients = (int) env('CHARGE_CLIENTS', 2000);
-        $produits = (int) env('CHARGE_PRODUITS', 10000);
+        $produits = (int) env('CHARGE_PRODUITS', 50001);
         $commandes = (int) env('CHARGE_COMMANDES', 5000);
 
         // Désactivation du journal des requêtes pour économiser la mémoire
@@ -105,7 +105,7 @@ class ChargeSeeder extends Seeder
 
     private function creerUtilisateurs(int $nombre, string $role): void
     {
-        $maintenant = now();
+        $maintenant = now()->toDateTimeString();
 
         $n = (int) DB::table('user')->max('id_user');
         $idDepart = $n;
@@ -143,12 +143,12 @@ class ChargeSeeder extends Seeder
             ['id_user', 'id_role', 'created_at', 'updated_at'],
             DB::table('user')
                 ->where('id_user', '>', $idDepart)
-                ->select(
-                    'id_user',
-                    DB::raw("$idRole as id_role"),
-                    DB::raw('NOW() as created_at'),
-                    DB::raw('NOW() as updated_at')
-                )
+                ->select('id_user')
+                ->selectRaw('? as id_role', [$idRole])
+                ->selectRaw('? as created_at, ? as updated_at', [
+                    $maintenant,
+                    $maintenant,
+                ])
         );
     }
 
