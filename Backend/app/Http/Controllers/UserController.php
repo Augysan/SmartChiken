@@ -87,7 +87,7 @@ class UserController extends Controller
             'prenom_user'   => ['nullable', 'string', 'max:128'],
             'email_user'    => ['required', 'email', 'max:50', $ignorer('email_user')],
             'phone_user'    => ['required', 'string', 'max:12', $ignorer('phone_user')],
-            'sexe_user'     => ['required', Rule::in(['M', 'F'])],
+            'sexe'     => ['required', Rule::in(['M', 'F'])],
             'login_user'    => ['required', 'string', 'max:50', $ignorer('login_user')],
             'password_user' => [$user ? 'nullable' : 'required', Password::min(8)],
             'statut_user'   => ['sometimes', Rule::in(['ACTIF', 'SUSPENDU'])],
@@ -98,7 +98,7 @@ class UserController extends Controller
 
     private function synchroniserRoles(User $user, array $libelles): void
     {
-        $ids = Roles::whereIn('label_role', $libelles)->pluck('id_role');
+        $ids = Roles::whereIn('label', $libelles)->pluck('id_role');
         $user->roles()->sync($ids);
     }
 }

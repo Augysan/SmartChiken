@@ -108,4 +108,6 @@ abstract class TestCase extends BaseTestCase
                 ?? $this->creerUtilisateur('GERANT')->id_user,
         ], $attributs));
     }
+
+    
 }

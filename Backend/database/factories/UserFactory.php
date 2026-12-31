@@ -3,43 +3,44 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Models\Roles;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    private static ?string $motDePasse = null;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
+        $login = fake()->unique()->numerify('user########');
+
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'nom_user' => fake()->lastName(),
+            'prenom_user' => fake()->firstName(),
+            'email_user' => $login . '@example.test',
+            'phone_user' => fake()->optional()->numerify('6#########'),
+            'sexe' => fake()->randomElement(['M', 'F']),
+            'login_user' => $login,
+            'password_user' =>self::$motDePasse ??= Hash::make('password'),
+            'statut_user' => 'ACTIF',
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function suspendu(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->state(['statut_user' => 'SUSPENDU']);
+    }
+
+    /** User::factory()->avecRole('GERANT')->create() */
+    public function avecRole(string $libelle): static
+    {
+        return $this->afterCreating(function (User $user) use ($libelle) {
+            $role = Roles::firstOrCreate(['label' => $libelle]);
+            $user->roles()->attach($role->id_role);
+        });
     }
 }

@@ -65,7 +65,7 @@ class CommandesController extends Controller
                 if ($produit->quantite_produit < $ligne['quantite']) {
                     $erreurs["lignes.$i.quantite"] = "Stock insuffisant pour « {$produit->label_produit} » : {$produit->quantite_produit} disponible(s).";
                 }
-                $total += $produit->prix_produit * $ligne['quantite']; // le prix vient de la base, jamais du client
+                $total += $produit->prix_produit* $ligne['quantite'] ; // le prix vient de la base, jamais du client
             }
             if ($erreurs) {
                 throw ValidationException::withMessages($erreurs);

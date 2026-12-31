@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;  
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Roles extends Model
 {
+    use HasFactory;
     protected $table = 'roles';
 
     protected $primaryKey = 'id_role';

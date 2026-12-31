@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Authentification API · Sanctum & JWT</title>
+<style>
+:root{
+ --bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--line:#263653;--text:#eaf0fb;
+ --muted:#9eacc5;--cyan:#62d6e8;--blue:#7ca7ff;--green:#66d6a2;--amber:#f5c46b;
+ --red:#ff8585;--purple:#c3a0ff;--shadow:0 18px 55px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1a3150 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand span{color:var(--cyan)}
+.progress-wrap{height:3px;background:#1b2941}.progress{height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .15s}
+.topnav{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.topnav a{font-size:12px;color:var(--muted);padding:6px 9px;border-radius:8px}.topnav a:hover{background:var(--panel2);color:var(--text);text-decoration:none}
+.layout{max-width:1200px;margin:0 auto;padding:34px 22px 80px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:34px}
+.sidebar{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;padding:15px;background:rgba(18,26,45,.7);border:1px solid var(--line);border-radius:16px}
+.sidebar small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:7px 9px 9px}
+.sidebar a{display:block;padding:8px 10px;border-radius:8px;color:#b9c7dd;font-size:13px;margin:2px 0}
+.sidebar a.active,.sidebar a:hover{background:#20314e;color:#fff;text-decoration:none}
+main{min-width:0}.hero{padding:38px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 15px var(--green)}
+h1{font-size:clamp(34px,5vw,57px);line-height:1.08;letter-spacing:-.045em;margin:17px 0 16px;max-width:850px}
+.gradient{background:linear-gradient(90deg,#eaf7ff,var(--cyan),#b6a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#b8c7dd;max-width:760px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid var(--line);background:rgba(23,34,58,.75);padding:6px 11px;border-radius:999px;color:#c2cee0;font-size:12px}
+.callout{padding:16px 18px;border:1px solid #31516a;background:linear-gradient(120deg,rgba(29,73,91,.35),rgba(28,39,68,.5));border-radius:14px;margin:20px 0}
+.callout strong{color:var(--cyan)}.callout.warning{border-color:#66502c;background:rgba(85,62,22,.2)}.callout.warning strong{color:var(--amber)}
+section{padding:32px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.num{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;background:#203753;color:var(--cyan);font-weight:800}
+h2{font-size:27px;line-height:1.2;margin:2px 0 7px;letter-spacing:-.025em}
+h3{font-size:18px;margin:0 0 8px}p{color:#bfcbdd;margin:9px 0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,rgba(23,34,58,.95),rgba(18,26,45,.95));border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}.icon{font-size:22px;margin-bottom:8px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:#1d3b4a;color:var(--cyan);margin-bottom:9px}
+.tag.green{background:#183d35;color:var(--green)}.tag.amber{background:#47371d;color:var(--amber)}.tag.purple{background:#35294f;color:var(--purple)}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0}
+.flowbox{flex:1;min-width:120px;text-align:center;padding:14px 10px;background:#172640;border:1px solid #304667;border-radius:12px}
+.flowbox b{display:block;color:#eaf4ff}.flowbox span{font-size:12px;color:var(--muted)}
+.arrow{align-self:center;color:var(--cyan);font-size:20px}
+pre{margin:12px 0 0;padding:17px;overflow:auto;background:#080e1b;border:1px solid #26344d;border-radius:12px;color:#d5e6ff;font:13px/1.65 "Cascadia Code",Consolas,monospace;tab-size:4}
+code{font-family:"Cascadia Code",Consolas,monospace;color:#a9e7f0;font-size:.92em}
+.codehead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:16px}
+.copy{border:1px solid #334662;background:#17243b;color:#cfe2f5;border-radius:7px;padding:5px 9px;font-size:11px}
+.copy:hover{border-color:var(--cyan);color:#fff}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:rgba(18,26,45,.7);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{background:#1b2942;color:#e5efff}td{color:#bac8dc}tr:last-child td{border-bottom:0}
+.good{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}
+details{background:#141f34;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:13px 15px}
+summary{cursor:pointer;color:#e4edfb;font-weight:700}details p{margin-bottom:2px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tab{border:1px solid var(--line);border-radius:9px;background:#121c30;color:#b8c7dd;padding:8px 13px;font-size:13px}
+.tab.active{background:#21465a;border-color:#3b8191;color:#fff}
+.tabpanel{display:none}.tabpanel.active{display:block}
+.quiz{border:1px solid #344968;background:linear-gradient(145deg,#172641,#111a2d);padding:20px;border-radius:16px;margin:15px 0}
+.qmeta{color:var(--cyan);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.question{font-size:17px;font-weight:700;margin:8px 0 14px;color:#f0f5ff}
+.options{display:grid;gap:8px}
+.option{padding:11px 13px;text-align:left;border:1px solid #34435d;background:#111b2d;color:#c8d5e8;border-radius:10px}
+.option:hover{border-color:#5c8fb0}.option.correct{border-color:var(--green);background:#15372f;color:#d9ffed}.option.wrong{border-color:var(--red);background:#3a2029;color:#ffe5e5}
+.feedback{margin-top:12px;padding:12px;border-radius:9px;display:none;font-size:13px}.feedback.show{display:block}.feedback.ok{background:#15372f;color:#c9f7e3}.feedback.no{background:#3b2527;color:#ffd9d9}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px}
+.action{border:0;border-radius:9px;padding:9px 14px;background:linear-gradient(90deg,#37a8bd,#657fdf);color:#061321;font-weight:800}
+.action.secondary{background:#253651;color:#dce8fa;border:1px solid #3a4e6d}
+.score{font-weight:800;color:var(--green)}
+.checklist{list-style:none;padding:0}.checklist li{padding:8px 0;border-bottom:1px solid var(--line);color:#c5d1e2}.checklist li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.footer{padding:25px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.backtop{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border:1px solid #3b5878;background:#172943;color:#e9f5ff;border-radius:50%;display:none}
+.backtop.show{display:block}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none;display:flex;flex-wrap:wrap;gap:4px}.sidebar small{width:100%}.sidebar a{display:inline-block}.topnav{display:none}}
+@media(max-width:600px){.layout{padding:18px 14px 60px}.grid2,.grid3{grid-template-columns:1fr}.hero{padding-top:25px}.lead{font-size:16px}.flow{display:grid;grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.section-head h2{font-size:23px}th,td{padding:9px;font-size:12px}}
+@media print{body{background:white;color:#111}.topbar,.sidebar,.backtop,.copy,.quiz-controls{display:none!important}.layout{display:block;max-width:none;padding:0}.card,pre,details,.quiz{break-inside:avoid;box-shadow:none;background:#f4f6f8;color:#111;border-color:#bbb}p,td,.muted{color:#333}h1,h2,h3{color:#111}.gradient{color:#111}.flowbox{background:#eee;color:#111}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="topinner">
+  <div class="brand">ATLAS<span> / LAB</span></div>
+  <div class="topnav"><a href="#fondamentaux">Fondamentaux</a><a href="#sanctum">Sanctum</a><a href="#jwt">JWT</a><a href="#smartchicken">Cas pratique</a><a href="#choisir">Choisir</a><a href="#quiz">Quiz</a></div>
+ </div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <small>Parcours du support</small>
+ <a href="#demarrer" class="active">00 · Objectifs</a>
+ <a href="#fondamentaux">01 · Authentification</a>
+ <a href="#sanctum">02 · Laravel Sanctum</a>
+ <a href="#jwt">03 · JWT Auth</a>
+ <a href="#smartchicken">04 · Ton TP SmartChicken</a>
+ <a href="#choisir">05 · Faire le bon choix</a>
+ <a href="#vocabulaire">06 · Vocabulaire</a>
+ <a href="#quiz">07 · Quiz interactif</a>
+ <a href="#memo">08 · Fiche mémo</a>
+</aside>
+<main>
+<div class="hero" id="demarrer">
+ <div class="eyebrow"><span class="dot"></span> Support de formation · Laravel & API</div>
+ <h1>Qui a le droit d'entrer ?<br><span class="gradient">Comprendre Sanctum & JWT</span></h1>
+ <p class="lead">Un guide pratique pour comprendre l'authentification d'une API, distinguer deux approches souvent confondues et relire les étapes 12 à 15 de ton TP SmartChicken avec un regard d'ingénieur.</p>
+ <div class="hero-meta"><span class="pill">Niveau : débutant → intermédiaire</span><span class="pill">Laravel 13</span><span class="pill">Lecture : 15–20 min</span><span class="pill">100 % hors ligne</span></div>
+ <div class="callout"><strong>Objectif :</strong> à la fin, tu dois pouvoir expliquer le trajet d'une requête protégée, le rôle d'un guard et d'un provider, les différences entre Sanctum et JWT, et justifier un choix technique.</div>
+</div>
+
+<section id="fondamentaux">
+ <div class="section-head"><div class="num">01</div><div><h2>Avant les outils : l'authentification</h2><p class="muted">Le problème à résoudre, avant de parler de bibliothèques.</p></div></div>
+ <p>Une API expose des fonctionnalités à des clients : navigateur, application Flutter, autre serveur… Certaines opérations sont publiques, d'autres doivent être réservées à un utilisateur identifié. L'authentification répond à la question : <b>« Qui fait cette requête ? »</b></p>
+ <div class="grid2">
+  <div class="card"><span class="tag">AUTHENTIFICATION</span><h3>Qui es-tu ?</h3><p>Le serveur vérifie une preuve d'identité : session, jeton d'accès, certificat, etc.</p></div>
+  <div class="card"><span class="tag purple">AUTORISATION</span><h3>As-tu le droit ?</h3><p>Une fois l'utilisateur identifié, l'application vérifie ses rôles, permissions ou règles métier.</p></div>
+ </div>
+ <div class="callout warning"><strong>À ne pas confondre :</strong> être connecté ne signifie pas avoir le droit d'effectuer toutes les actions. Un client authentifié ne doit pas pouvoir supprimer les données d'un administrateur simplement parce qu'il possède un jeton valide.</div>
+ <h3>Le parcours d'une requête protégée</h3>
+ <div class="flow">
+  <div class="flowbox"><b>1. Client</b><span>Envoie une requête</span></div><div class="arrow">→</div>
+  <div class="flowbox"><b>2. Preuve</b><span>Session ou jeton</span></div><div class="arrow">→</div>
+  <div class="flowbox"><b>3. Laravel</b><span>Vérifie l'identité</span></div><div class="arrow">→</div>
+  <div class="flowbox"><b>4. Autorisation</b><span>Rôle / permission</span></div><div class="arrow">→</div>
+  <div class="flowbox"><b>5. Réponse</b><span>Accès ou refus</span></div>
+ </div>
+ <div class="grid3">
+  <div class="card"><div class="icon">🔐</div><h3>401 · Unauthorized</h3><p class="small">L'identité n'a pas été authentifiée ou la preuve est invalide/absente.</p></div>
+  <div class="card"><div class="icon">⛔</div><h3>403 · Forbidden</h3><p class="small">L'identité est connue, mais l'action n'est pas autorisée.</p></div>
+  <div class="card"><div class="icon">✅</div><h3>200 · OK</h3><p class="small">La requête a été acceptée et traitée avec succès.</p></div>
+ </div>
+ <h3>Les deux grandes familles de preuves vues ici</h3>
+ <div class="grid2">
+  <div class="card"><h3>Session côté serveur</h3><p>Le serveur conserve un état de session. Le navigateur renvoie généralement un cookie qui permet de retrouver cette session.</p></div>
+  <div class="card"><h3>Jeton d'accès</h3><p>Le client envoie un jeton dans l'en-tête <code>Authorization</code>. Le serveur vérifie ce jeton avant d'autoriser l'accès.</p></div>
+ </div>
+ <p class="small muted">Stateless signifie que le serveur n'a pas besoin de conserver une session utilisateur pour chaque requête. Cela ne signifie pas qu'il n'existe aucun état dans tout le système : révocation, liste de blocage ou renouvellement peuvent en réintroduire.</p>
+</section>
+
+<section id="sanctum">
+ <div class="section-head"><div class="num">02</div><div><h2>Laravel Sanctum</h2><p class="muted">Une solution Laravel légère pour les SPA et les API à jetons personnels.</p></div></div>
+ <p>Sanctum est un package officiel de Laravel. Il propose deux mécanismes qu'il faut distinguer : l'authentification des SPA de première partie par cookie/session, et les jetons d'API personnels pour les clients mobiles ou externes.</p>
+ <div class="tabs" role="tablist">
+  <button class="tab active" data-tab="spa">SPA / navigateur</button>
+  <button class="tab" data-tab="token">Application mobile / API</button>
+ </div>
+ <div class="tabpanel active" id="tab-spa"><div class="card"><span class="tag">COOKIE + SESSION</span><h3>Le navigateur s'appuie sur une session</h3><p>Le navigateur obtient un cookie de session. À chaque requête, il le renvoie ; Laravel retrouve la session et l'utilisateur. Sanctum protège notamment les requêtes contre les attaques CSRF dans ce scénario.</p><div class="flow"><div class="flowbox"><b>Navigateur</b><span>Cookie</span></div><div class="arrow">→</div><div class="flowbox"><b>Laravel</b><span>Session serveur</span></div><div class="arrow">→</div><div class="flowbox"><b>Utilisateur</b><span>Identifié</span></div></div></div></div>
+ <div class="tabpanel" id="tab-token"><div class="card"><span class="tag green">BEARER TOKEN</span><h3>Le client mobile présente un jeton</h3><p>Après connexion, Laravel crée un jeton personnel. L'application le stocke de manière adaptée à sa plateforme et l'envoie dans l'en-tête de chaque requête protégée.</p><pre>Authorization: Bearer 1|xxxxxxxxxxxxxxxx</pre><p>Sanctum vérifie le jeton en le comparant à sa représentation stockée en base. Le jeton en clair n'est pas conservé tel quel dans la base.</p></div></div>
+ <h3>Cycle simplifié d'un jeton Sanctum</h3>
+ <div class="flow"><div class="flowbox"><b>Connexion</b><span>Identifiants vérifiés</span></div><div class="arrow">→</div><div class="flowbox"><b>Création</b><span>createToken()</span></div><div class="arrow">→</div><div class="flowbox"><b>Utilisation</b><span>Bearer token</span></div><div class="arrow">→</div><div class="flowbox"><b>Révocation</b><span>Suppression du jeton</span></div></div>
+ <div class="codehead"><span>Exemple Laravel · créer un jeton</span><button class="copy">Copier</button></div>
+ <pre><code>// Après avoir vérifié les identifiants de l'utilisateur
+$token = $user->createToken('smartchicken')->plainTextToken;
+
+return response()->json([
+    'token' =&gt; $token,
+    'token_type' =&gt; 'Bearer',
+]);</code></pre>
+ <div class="codehead"><span>Exemple Laravel · révoquer le jeton courant</span><button class="copy">Copier</button></div>
+ <pre><code>$request->user()->currentAccessToken()->delete();
+
+return response()->json([
+    'message' =&gt; 'Déconnexion réussie',
+]);</code></pre>
+ <h3>Expiration : le point étudié à l'étape 12</h3>
+ <p>Sanctum permet de définir une durée d'expiration globale en minutes dans <code>config/sanctum.php</code>. La valeur <code>null</code> signifie qu'aucune expiration globale n'est appliquée par ce réglage ; un jeton peut toujours être supprimé ou révoqué.</p>
+ <pre><code>// config/sanctum.php
+'expiration' =&gt; (int) env('SANCTUM_EXPIRATION', 1440),
+
+// .env : 1440 minutes = 24 heures
+SANCTUM_EXPIRATION=1440</code></pre>
+ <div class="callout"><strong>Pourquoi publier la configuration ?</strong> Certains fichiers de configuration ne sont pas présents dans le projet tant qu'on ne les publie pas. La commande <code>vendor:publish</code> copie le fichier fourni par le package dans le dossier <code>config/</code>, pour permettre sa personnalisation.</div>
+ <pre><code>php artisan vendor:publish --provider="Laravel\\Sanctum\\SanctumServiceProvider"
+php artisan config:clear</code></pre>
+ <div class="callout warning"><strong>Nuance utile :</strong> l'expiration configurée par Sanctum et la suppression d'un jeton sont deux mécanismes distincts. Pour une politique de sécurité complète, pense aussi à la rotation, au stockage sécurisé côté client, à la révocation lors d'une perte d'appareil et aux permissions de jeton.</div>
+</section>
+
+<section id="jwt">
+ <div class="section-head"><div class="num">03</div><div><h2>JWT : JSON Web Token</h2><p class="muted">Un format standard de jeton signé, pas une base de données ni un mécanisme magique.</p></div></div>
+ <p>Un JWT est une chaîne compacte composée de trois parties séparées par des points : <code>header.payload.signature</code>. Le payload contient des claims, par exemple l'identifiant du sujet et des dates d'émission ou d'expiration. La signature permet au serveur de détecter une modification du contenu.</p>
+ <div class="card">
+  <div class="flow">
+   <div class="flowbox"><b>HEADER</b><span>Type et algorithme</span></div><div class="arrow">.</div>
+   <div class="flowbox"><b>PAYLOAD</b><span>Claims</span></div><div class="arrow">.</div>
+   <div class="flowbox"><b>SIGNATURE</b><span>Intégrité / authenticité</span></div>
+  </div>
+  <p class="small">La signature n'est pas un chiffrement. Dans un JWT signé classique (JWS), le payload est encodé, pas caché. Il ne faut donc jamais y placer un mot de passe, une clé secrète ou une donnée confidentielle.</p>
+ </div>
+ <h3>Comment une API vérifie un JWT ?</h3>
+ <div class="flow"><div class="flowbox"><b>1. Connexion</b><span>Identifiants validés</span></div><div class="arrow">→</div><div class="flowbox"><b>2. Émission</b><span>JWT signé</span></div><div class="arrow">→</div><div class="flowbox"><b>3. Requête</b><span>Bearer JWT</span></div><div class="arrow">→</div><div class="flowbox"><b>4. Vérification</b><span>Signature + claims</span></div></div>
+ <p>Le serveur vérifie notamment la signature, l'algorithme attendu, l'émetteur ou l'audience si ces claims sont utilisés, ainsi que les dates de validité. Si tout est valide, il identifie le sujet du jeton.</p>
+ <h3>Ce que JWT apporte… et ce qu'il ne fait pas</h3>
+ <div class="grid2">
+  <div class="card"><span class="tag green">ATOUTS</span><ul><li>Format standard, interopérable.</li><li>Vérification possible par plusieurs services partageant une stratégie de confiance.</li><li>Pas besoin de rechercher une session serveur pour chaque vérification dans une configuration stateless.</li></ul></div>
+  <div class="card"><span class="tag amber">CONTRAINTES</span><ul><li>Révocation immédiate plus délicate avec des jetons autonomes.</li><li>Gestion rigoureuse des clés et des dates.</li><li>Un jeton volé reste utilisable jusqu'à son expiration ou son invalidation.</li></ul></div>
+ </div>
+ <h3>JWT Auth dans Laravel</h3>
+ <p>Le package <code>php-open-source-saver/jwt-auth</code> ajoute une intégration JWT à Laravel. Il faut installer le package, publier sa configuration, générer un secret et configurer une garde qui utilise le driver <code>jwt</code>.</p>
+ <pre><code>composer require php-open-source-saver/jwt-auth
+
+php artisan vendor:publish --provider="PHPOpenSourceSaver\\JWTAuth\\Providers\\LaravelServiceProvider"
+
+php artisan jwt:secret</code></pre>
+ <p>La commande <code>jwt:secret</code> génère une valeur <code>JWT_SECRET</code> dans le fichier <code>.env</code>. Cette clé sert à signer et vérifier les jetons avec la configuration correspondante.</p>
+ <div class="callout warning"><strong>Secret JWT :</strong> ne le partage jamais, ne le committe jamais et ne le place jamais dans le code source. Si cette clé fuit, un attaquant pourrait être en mesure de fabriquer des jetons valides selon la configuration utilisée.</div>
+ <h3>Guard et Provider : comprendre la configuration</h3>
+ <p>Dans Laravel, un <b>guard</b> définit comment une requête est authentifiée. Un <b>provider</b> définit comment Laravel récupère les utilisateurs. Le nom <code>users</code> est simplement le nom donné au provider dans la configuration : ce n'est pas automatiquement le nom d'une table.</p>
+ <pre><code>// config/auth.php
+'guards' =&gt; [
+    'web' =&gt; [
+        'driver' =&gt; 'session',
+        'provider' =&gt; 'users',
+    ],
+    'api' =&gt; [
+        'driver' =&gt; 'jwt',
+        'provider' =&gt; 'users',
+    ],
+],
+
+'providers' =&gt; [
+    'users' =&gt; [
+        'driver' =&gt; 'eloquent',
+        'model' =&gt; App\\Models\\User::class,
+    ],
+],</code></pre>
+ <div class="grid3">
+  <div class="card"><span class="tag">GUARD</span><h3><code>api</code></h3><p class="small">Nom de la garde utilisée par Laravel.</p></div>
+  <div class="card"><span class="tag purple">DRIVER</span><h3><code>jwt</code></h3><p class="small">Mécanisme chargé d'authentifier avec JWT.</p></div>
+  <div class="card"><span class="tag green">PROVIDER</span><h3><code>users</code></h3><p class="small">Source des comptes, ici le modèle Eloquent <code>User</code>.</p></div>
+ </div>
+ <p>Le modèle <code>App\Models\User</code> est généralement associé à la table <code>users</code> par convention Eloquent. Mais provider, modèle et table sont trois notions différentes.</p>
+</section>
+
+<section id="smartchicken">
+ <div class="section-head"><div class="num">04</div><div><h2>Retour sur tes étapes 12 à 15</h2><p class="muted">Les incidents du TP deviennent des cas d'apprentissage.</p></div></div>
+ <p>Voici ce qui s'est passé dans ton environnement SmartChicken (Laravel 13, PHP 8.5 sous Windows/XAMPP) et ce qu'il faut en retenir.</p>
+ <details open><summary>Étape 12 · config/sanctum.php absent</summary>
+  <p><b>Symptôme :</b> tu cherchais un fichier de configuration qui n'était pas présent dans ton projet.</p>
+  <p><b>Cause :</b> la configuration du package n'avait pas encore été publiée dans l'application.</p>
+  <p><b>Solution :</b></p>
+  <pre><code>php artisan vendor:publish --provider="Laravel\\Sanctum\\SanctumServiceProvider"</code></pre>
+  <p><b>Leçon :</b> un package installé dans <code>vendor/</code> peut fournir des fichiers que l'application doit publier avant de les personnaliser.</p>
+ </details>
+ <details><summary>Étape 13 · comprendre le contrôleur d'authentification</summary>
+  <p>Le contrôleur centralise les opérations d'inscription, de connexion, de consultation du profil et de déconnexion. La validation des entrées, le hachage des mots de passe et l'attribution des rôles sont des responsabilités importantes.</p>
+  <p><b>Leçon :</b> ne jamais stocker un mot de passe en clair. Vérifier les identifiants avec <code>Hash::check()</code>, et ne pas révéler si c'est l'adresse e-mail ou le mot de passe qui est incorrect.</p>
+ </details>
+ <details><summary>Étape 14 · middleware de rôle</summary>
+  <p>Le middleware contrôle l'autorisation après l'authentification. Dans le TP, l'alias <code>role</code> est enregistré dans <code>bootstrap/app.php</code> (structure Laravel 11+), puis utilisé sur les routes.</p>
+  <pre><code>if (! $user || ! $user-&gt;aUnRole(...$roles)) {
+    return response()-&gt;json([
+        'message' =&gt; 'Accès refusé',
+    ], 403);
+}</code></pre>
+  <p><b>Leçon :</b> le middleware ne remplace pas l'authentification. Il exploite l'utilisateur déjà identifié pour appliquer une règle d'accès.</p>
+ </details>
+ <details><summary>Étape 15 · Composer refuse l'installation de JWT</summary>
+  <p><b>Symptôme :</b> Composer indiquait que l'extension PHP <code>ext-sodium</code> était absente.</p>
+  <p><b>Cause :</b> une dépendance JWT, <code>lcobucci/jwt</code>, exigeait Sodium. Le CLI PHP utilisait une configuration dans laquelle l'extension n'était pas activée.</p>
+  <p><b>Diagnostic utile :</b> <code>php --ini</code> affiche le fichier <code>php.ini</code> réellement utilisé par PHP en ligne de commande. Attention, <code>cd</code> sert à entrer dans un dossier, pas à ouvrir un fichier de configuration.</p>
+  <p><b>Leçon :</b> activer l'extension dans le bon fichier ini, vérifier avec <code>php -m</code>, puis relancer Composer. Ne pas contourner une dépendance cryptographique avec <code>--ignore-platform-req</code>.</p>
+ </details>
+ <details><summary>Étape 15 · installation et configuration JWT</summary>
+  <p>Composer a finalement installé <code>php-open-source-saver/jwt-auth v2.10.0</code>, compatible avec Laravel 12/13 et PHP 8.3+. La configuration a ensuite été publiée et le secret généré.</p>
+  <p>La garde <code>api</code> devait utiliser <code>driver =&gt; jwt</code> et le provider <code>users</code>. L'installation du package seule ne rend pas encore automatiquement le modèle utilisateur compatible : l'étape suivante du TP traite l'intégration du modèle.</p>
+ </details>
+ <div class="callout"><strong>Ce qu'il fallait comprendre :</strong> les messages d'erreur ne sont pas de simples obstacles. Ils indiquent souvent quelle couche du système est concernée : configuration Laravel, environnement PHP, dépendance Composer, authentification ou autorisation.</div>
+</section>
+
+<section id="choisir">
+ <div class="section-head"><div class="num">05</div><div><h2>Sanctum ou JWT : comment choisir ?</h2><p class="muted">On choisit selon les contraintes du système, pas selon la mode du moment.</p></div></div>
+ <table>
+  <thead><tr><th>Critère</th><th>Sanctum</th><th>JWT Auth</th></tr></thead>
+  <tbody>
+   <tr><td>Application SPA Laravel</td><td class="good">Très adapté (session/cookie)</td><td>Pas son usage principal</td></tr>
+   <tr><td>Application mobile + API Laravel</td><td class="good">Très adapté</td><td>Possible</td></tr>
+   <tr><td>Jeton personnel opaque stocké côté serveur</td><td class="good">Oui</td><td>Non, JWT signé autoportant</td></tr>
+   <tr><td>Interopérabilité entre plusieurs services</td><td>Possible, selon l'architecture</td><td class="good">Souvent pertinent</td></tr>
+   <tr><td>Révocation immédiate</td><td class="good">Simple : supprimer le jeton</td><td>Demande une stratégie supplémentaire</td></tr>
+   <tr><td>Complexité opérationnelle</td><td class="good">Généralement faible</td><td>Plus de décisions de sécurité à gérer</td></tr>
+  </tbody>
+ </table>
+ <div class="grid2">
+  <div class="card"><span class="tag green">CHOIX COURANT</span><h3>Flutter + API Laravel</h3><p>Sanctum est souvent un excellent choix : jetons personnels, révocation simple et intégration Laravel directe.</p></div>
+  <div class="card"><span class="tag purple">CAS PARTICULIER</span><h3>Plusieurs services consommateurs</h3><p>JWT peut être pertinent si plusieurs services doivent vérifier des jetons signés selon une stratégie de confiance partagée.</p></div>
+ </div>
+ <div class="callout warning"><strong>Correction d'une idée reçue :</strong> JWT n'est pas automatiquement plus sécurisé, plus moderne ou plus performant. Un JWT mal géré peut être moins sûr qu'un jeton Sanctum. La sécurité dépend de la durée de vie, du stockage, du transport HTTPS, de la gestion des clés, de la révocation et de la validation côté serveur.</div>
+ <h3>Exemple de raisonnement d'architecte</h3>
+ <p>Pour choisir, formule d'abord les contraintes : qui consomme l'API ? Combien de services doivent vérifier le jeton ? Faut-il révoquer un appareil immédiatement ? Qui gère les clés ? Existe-t-il un fournisseur d'identité central ? Quelles sont les exigences de conformité et d'exploitation ? La réponse à ces questions guide le choix technique.</p>
+</section>
+
+<section id="vocabulaire">
+ <div class="section-head"><div class="num">06</div><div><h2>Vocabulaire à maîtriser</h2><p class="muted">Les termes qui se ressemblent, mais ne désignent pas la même chose.</p></div></div>
+ <table><thead><tr><th>Terme</th><th>Définition simple</th></tr></thead><tbody>
+  <tr><td>Authentification</td><td>Vérifier l'identité d'un utilisateur ou d'un client.</td></tr>
+  <tr><td>Autorisation</td><td>Déterminer ce que cette identité a le droit de faire.</td></tr>
+  <tr><td>Guard</td><td>Définit comment une requête est authentifiée dans Laravel.</td></tr>
+  <tr><td>Provider</td><td>Définit comment Laravel récupère les utilisateurs.</td></tr>
+  <tr><td>Bearer token</td><td>Jeton transmis dans l'en-tête Authorization ; celui qui le possède peut généralement l'utiliser.</td></tr>
+  <tr><td>Révocation</td><td>Rendre un jeton inutilisable avant sa date d'expiration.</td></tr>
+  <tr><td>Claim</td><td>Information portée dans le payload d'un JWT, par exemple <code>sub</code> ou <code>exp</code>.</td></tr>
+  <tr><td>Signature</td><td>Preuve cryptographique permettant de vérifier l'intégrité et l'origine du JWT selon la clé et l'algorithme.</td></tr>
+  <tr><td>Stateless</td><td>Une requête peut être vérifiée sans retrouver une session utilisateur conservée côté serveur.</td></tr>
+  <tr><td>Middleware</td><td>Couche qui inspecte ou filtre une requête avant qu'elle atteigne le contrôleur.</td></tr>
+ </tbody></table>
+</section>
+
+<section id="quiz">
+ <div class="section-head"><div class="num">07</div><div><h2>Vérifie ta compréhension</h2><p class="muted">8 questions. Choisis une réponse et lis l'explication, pas seulement le score.</p></div></div>
+ <div class="quiz">
+  <div class="qmeta" id="qmeta">Question 1 / 8</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="quiz-controls"><button class="action secondary" id="restart">Recommencer</button><span class="score" id="score">Score : 0 / 8</span><button class="action" id="next" disabled>Suivante →</button></div>
+ </div>
+</section>
+
+<section id="memo">
+ <div class="section-head"><div class="num">08</div><div><h2>Fiche mémo & checklist</h2><p class="muted">Les idées à pouvoir expliquer sans relire le support.</p></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Sanctum en une phrase</h3><p>Package Laravel qui gère l'authentification SPA par session/cookie et les jetons personnels pour les API.</p></div>
+  <div class="card"><h3>JWT en une phrase</h3><p>Format de jeton signé qui transporte des claims vérifiables ; la signature n'en chiffre pas le contenu.</p></div>
+ </div>
+ <h3>Checklist de compréhension</h3>
+ <ul class="checklist">
+  <li>Je distingue authentification et autorisation.</li>
+  <li>Je peux expliquer la différence entre session, jeton Sanctum et JWT.</li>
+  <li>Je sais ce que font un guard et un provider dans Laravel.</li>
+  <li>Je sais pourquoi le fichier php.ini réellement utilisé par le CLI compte pour Composer.</li>
+  <li>Je sais pourquoi une clé JWT doit rester secrète.</li>
+  <li>Je peux justifier le choix d'un mécanisme selon l'architecture.</li>
+ </ul>
+ <div class="callout"><strong>Pour aller plus loin :</strong> consulte la documentation officielle Laravel Sanctum, la documentation Laravel sur l'authentification et la spécification JWT (RFC 7519). Les liens ci-dessous nécessitent une connexion Internet ; le reste de ce support fonctionne hors ligne.</div>
+ <ul><li><a href="https://laravel.com/docs/sanctum" target="_blank" rel="noopener">Documentation officielle Laravel Sanctum</a></li><li><a href="https://laravel.com/docs/authentication" target="_blank" rel="noopener">Documentation Laravel Authentication</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519 · JSON Web Token</a></li><li><a href="https://github.com/PHP-Open-Source-Saver/jwt-auth" target="_blank" rel="noopener">PHP Open Source Saver JWT Auth</a></li></ul>
+</section>
+<div class="footer">Support pédagogique autonome · Exemples orientés Laravel · SmartChicken, étapes 12 à 15<br>Les extraits sont illustratifs : adapte-les à la structure réelle de ton application et à la version de tes dépendances.</div>
+</main>
+</div>
+<button class="backtop" id="backtop" aria-label="Retour en haut">↑</button>
+<script>
+const progress=document.getElementById('progress'),backtop=document.getElementById('backtop');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';backtop.classList.toggle('show',scrollY>500)}
+addEventListener('scroll',onScroll);onScroll();
+backtop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const sections=[...document.querySelectorAll('main section, .hero')],links=[...document.querySelectorAll('.sidebar a')];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.tabpanel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+btn.dataset.tab))}));
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copié ✓'}catch(e){btn.textContent='Sélectionne le code'}setTimeout(()=>btn.textContent='Copier',1500)}));
+const questions=[
+ {q:"Quelle est la différence principale entre authentification et autorisation ?",o:["L'authentification vérifie l'identité ; l'autorisation vérifie les droits.","Ce sont deux mots pour la même opération.","L'autorisation crée le mot de passe."],a:0,e:"Exact. D'abord identifier l'utilisateur, ensuite déterminer ce qu'il peut faire."},
+ {q:"Dans Sanctum, comment fonctionne généralement un jeton personnel ?",o:["Le JWT est stocké intégralement en clair dans la base.","Le serveur conserve une représentation du jeton et vérifie le jeton présenté.","Le jeton est un cookie de session obligatoire."],a:1,e:"Sanctum stocke une empreinte du jeton personnel. Le jeton en clair est retourné au client lors de sa création."},
+ {q:"Que signifie 'users' dans provider => 'users' de config/auth.php ?",o:["C'est forcément le nom de la table SQL.","C'est le nom du guard.","C'est le nom du provider qui indique comment retrouver les utilisateurs."],a:2,e:"Le provider nommé users pointe ici vers le modèle App\\Models\\User. Eloquent associe généralement ce modèle à la table users par convention."},
+ {q:"Un JWT signé est-il chiffré ?",o:["Oui, toujours.","Non. La signature protège l'intégrité, mais le payload reste lisible dans un JWT signé classique.","Seulement si le jeton est long."],a:1,e:"Ne place aucune information secrète dans le payload d'un JWT signé classique. Signature et chiffrement sont deux opérations différentes."},
+ {q:"Pourquoi Composer a-t-il refusé l'installation JWT dans ton TP ?",o:["Parce que Laravel 13 ne supporte aucun package JWT.","Parce que la table users était vide.","Parce que l'extension PHP sodium requise n'était pas activée pour le PHP CLI."],a:2,e:"La dépendance lcobucci/jwt exigeait ext-sodium. Il fallait activer l'extension dans le php.ini utilisé par le CLI."},
+ {q:"À quoi sert la commande php artisan jwt:secret ?",o:["À générer le secret utilisé par la configuration JWT pour signer/vérifier les jetons.","À créer un compte administrateur.","À chiffrer toute la base de données."],a:0,e:"Elle génère et ajoute JWT_SECRET dans .env. Cette valeur doit rester confidentielle et ne pas être commitée."},
+ {q:"Un utilisateur authentifié tente une action interdite par son rôle. Quel code est généralement adapté ?",o:["200","403","404 systématiquement"],a:1,e:"403 Forbidden signifie que la requête est comprise et l'identité connue, mais que l'accès à cette action est refusé."},
+ {q:"Pour une application Flutter qui consomme une API Laravel simple, quel choix est souvent le plus direct ?",o:["Sanctum, avec des jetons personnels, sauf contrainte particulière.","JWT obligatoirement, car une application mobile l'exige.","Les deux simultanément sur chaque route."],a:0,e:"Sanctum convient très bien à ce scénario. JWT reste possible, mais il faut une raison d'architecture pour ajouter sa complexité."}
+];
+let index=0,score=0,answered=false;
+const qmeta=document.getElementById('qmeta'),question=document.getElementById('question'),options=document.getElementById('options'),feedback=document.getElementById('feedback'),scoreEl=document.getElementById('score'),next=document.getElementById('next');
+function render(){answered=false;const q=questions[index];qmeta.textContent=`Question ${index+1} / ${questions.length}`;question.textContent=q.q;options.innerHTML='';feedback.className='feedback';feedback.textContent='';next.disabled=true;next.textContent=index===questions.length-1?'Voir le résultat':'Suivante →';q.o.forEach((v,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.addEventListener('click',()=>choose(i,b));options.appendChild(b)});scoreEl.textContent=`Score : ${score} / ${questions.length}`}
+function choose(i,button){if(answered)return;answered=true;const q=questions[index];[...options.children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct')});if(i===q.a)score++;else button.classList.add('wrong');feedback.textContent=(i===q.a?'Bonne réponse. ':'Pas tout à fait. ')+q.e;feedback.className='feedback show '+(i===q.a?'ok':'no');scoreEl.textContent=`Score : ${score} / ${questions.length}`;next.disabled=false}
+next.addEventListener('click',()=>{if(index<questions.length-1){index++;render()}else{question.textContent=`Résultat : ${score} / ${questions.length}`;qmeta.textContent='Quiz terminé';options.innerHTML='';feedback.textContent=score>=7?'Très bonne maîtrise. Tu sais expliquer les distinctions essentielles.':score>=5?'Bon début. Revois les explications des questions manquées.':'Reprends les sections fondamentales et retente le quiz. L’objectif est de comprendre, pas de deviner.';feedback.className='feedback show '+(score>=5?'ok':'no');next.disabled=true;next.textContent='Terminé'}})
+document.getElementById('restart').addEventListener('click',()=>{index=0;score=0;render()});render();
+</script>
+</body>
+</html>

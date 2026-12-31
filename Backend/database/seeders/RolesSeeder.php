@@ -6,6 +6,8 @@ use App\Models\Permissions;
 use App\Models\Roles;
 use Illuminate\Database\Seeder;
 
+
+
 class RolesSeeder extends Seeder
 {
     /** Rôle => permissions accordées */
@@ -25,5 +27,7 @@ class RolesSeeder extends Seeder
 
             $role->permissions()->sync($ids);
         }
+
+        
     }
 }

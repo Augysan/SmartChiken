@@ -5704,3 +5704,42 @@ Did you mean one of these?
 #60 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/phpunit/phpunit/phpunit(104): PHPUnit/TextUI/Application->run(Array)
 #61 {main}
 "} 
+[2026-12-30 05:51:57] local.ERROR: There are no commands defined in the "smartchiken" namespace.
+
+Did you mean this?
+    smartchicken {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"smartchiken\" namespace.
+
+Did you mean this?
+    smartchicken at D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php:717)
+[stacktrace]
+#0 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(770): Symfony/Component/Console/Application->findNamespace('smartchiken')
+#1 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(322): Symfony/Component/Console/Application->find('smartchiken:com...')
+#2 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(219): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(205): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1243): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#5 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#6 {main}
+"} 
+[2026-12-31 05:40:35] local.ERROR: The "intl" PHP extension is required to use the [format] method. {"exception":"[object] (RuntimeException(code: 0): The \"intl\" PHP extension is required to use the [format] method. at D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Support/Number.php:485)
+[stacktrace]
+#0 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Support/Number.php(38): Illuminate/Support/Number::ensureIntlExtensionIsInstalled()
+#1 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Support/Number.php(225): Illuminate/Support/Number::format(2.359375, 2, NULL)
+#2 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Database/Console/ShowCommand.php(179): Illuminate/Support/Number::fileSize(2.359375, 2)
+#3 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Database/Console/ShowCommand.php(139): Illuminate/Database/Console/ShowCommand->displayForCli(Array)
+#4 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Database/Console/ShowCommand.php(68): Illuminate/Database/Console/ShowCommand->display(Array)
+#5 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/ShowCommand->handle(Object(Illuminate/Database/DatabaseManager))
+#6 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():35}()
+#7 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#8 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#9 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(803): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#10 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(292): Illuminate/Container/Container->call(Array)
+#11 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Command/Command.php(285): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(261): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(1152): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(380): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/ShowCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/symfony/console/Application.php(219): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(205): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1243): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 D:/GSI/Semestre 5/Programmation_Web_Mobile/SmartChicken/Backend/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#19 {main}
+"} 

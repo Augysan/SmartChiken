@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;  
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Commandes extends Model
 {
+
+    use HasFactory;
     protected $table = 'commandes';
 
     protected $primaryKey = 'id_commande';
@@ -21,7 +24,7 @@ class Commandes extends Model
     protected function casts(): array
     {
         return [
-            'date_commande' => 'date',
+            'date_commande' => 'datetime',
             'total_commande' => 'integer',
         ];
     }
